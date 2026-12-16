@@ -477,12 +477,6 @@
       <button class="chip" data-region="인천">인천</button>
     </div>
     <div id="job-list"></div>
-    <div id="rolling-ad-slot" class="sponsor-slot" style="margin:12px 0 0;background:#f0f6ff;border:1.5px solid #bfdbfe;cursor:pointer;">
-      <div id="rolling-ad-text">
-        <strong style="color:#1d4ed8;">[중간 롤링 배너 · 6초]</strong> 👓 가양역 OO안경원 · 경비원 누진다초점 특가 20% 할인
-      </div>
-      <span class="sponsor-tag" style="background:#2563eb;" id="rolling-ad-badge">1/3 · 광고문의</span>
-    </div>
   </section>
 
   <!-- TAB 2: ALERT POOL -->
@@ -1278,7 +1272,15 @@
       box.innerHTML = '<div class="job-card"><p style="margin:0;color:var(--muted);">해당 지역에 등록된 대근 공고가 없습니다.</p></div>';
       return;
     }
-    box.innerHTML = list.map(j => `
+    const rollingHtml = `
+      <div id="rolling-ad-slot" class="sponsor-slot" style="margin:12px 0;background:#f0f6ff;border:1.5px solid #bfdbfe;cursor:pointer;">
+        <div id="rolling-ad-text">
+          <strong style="color:#1d4ed8;">[중간 롤링 · 6초]</strong> 👓 OO안경원 · 경비원 누진다초점·돋보기 20% 특별할인
+        </div>
+        <span class="sponsor-tag" style="background:#2563eb;" id="rolling-ad-badge">1/3 · 안경원</span>
+      </div>`;
+    const adAfterIdx = list.length >= 2 ? 1 : 0;
+    box.innerHTML = list.map((j, idx) => `
       <article class="job-card">
         <div class="job-top">
           <span class="urg ${j.urgent ? "" : "normal"}">${j.urgent ? "🚨 긴급 대근" : "📅 단기 대근"}</span>
@@ -1292,7 +1294,14 @@
         <div class="pay">일당 ${Number(j.pay).toLocaleString()}원</div>
         <button class="btn btn-primary apply-open-btn" data-id="${j.id}">10초 간편 지원하기</button>
       </article>
+      ${idx === adAfterIdx ? rollingHtml : ""}
     `).join("");
+
+    const rs = document.getElementById("rolling-ad-slot");
+    if (rs) rs.addEventListener("click", () => {
+      const m = document.getElementById("ad-modal");
+      if (m) m.style.display = "flex";
+    });
 
     box.querySelectorAll(".apply-open-btn").forEach(btn => {
       btn.addEventListener("click", () => openModal(btn.dataset.id));
