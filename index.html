@@ -4,6 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>경비대근24 — 경비원 긴급 대근 · 단기 매칭 (시제품)</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="경비대근24" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <style>
     :root {
       --navy: #1d4ed8;
@@ -431,6 +439,113 @@
       font-size: 12px;
       color: var(--muted);
     }
+    /* PWA 앱 설치 배너 */
+    .install-banner {
+      margin: 12px 14px 0;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1.5px solid #60a5fa;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.12);
+    }
+    .install-banner[hidden] { display: none !important; }
+    .install-banner-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .install-banner-text strong {
+      font-size: 15px;
+      font-weight: 800;
+      color: #1e3a8a;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+    .install-banner-text span {
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .install-banner-btn {
+      flex: 0 0 auto;
+      border: 0;
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 11px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.35);
+      font-family: inherit;
+    }
+    .install-banner-btn:active { transform: translateY(1px); }
+    .install-steps {
+      margin: 10px 0 12px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .install-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #0f172a;
+      line-height: 1.45;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      word-break: keep-all;
+    }
+    .install-steps .step-num {
+      flex: 0 0 auto;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #1d4ed8;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .install-warn {
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #9a3412;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+    .install-copy-btn {
+      width: 100%;
+      border: 1.5px solid #1d4ed8;
+      background: #fff;
+      color: #1d4ed8;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      margin-bottom: 8px;
+    }
   </style>
 </head>
 <body>
@@ -442,6 +557,14 @@
     </div>
     <p>앱 설치 없이 링크로 바로 보는 경비원 긴급 대근 · 단기 일자리</p>
   </header>
+
+  <div class="install-banner" id="install-banner" hidden>
+    <div class="install-banner-text">
+      <strong>📲 휴대폰 바탕화면에 앱 설치하기</strong>
+      <span>한 번 설치하면 아이콘만 눌러 바로 열려요 (무료)</span>
+    </div>
+    <button type="button" class="install-banner-btn" id="install-btn">앱 설치하기</button>
+  </div>
 
   <div class="sponsor-slot">
     <div>
@@ -845,6 +968,19 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- 앱 설치 방법 안내 모달 -->
+<div class="modal-bg" id="install-guide-modal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+      <h2 style="margin:0;font-size:18px;">📲 바탕화면에 앱 설치하는 방법</h2>
+      <button type="button" id="close-install-guide" style="border:0;background:#f1f5f9;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer;flex:0 0 auto;">닫기</button>
+    </div>
+    <div id="install-guide-body"></div>
+    <button type="button" class="install-copy-btn" id="install-copy-link">🔗 링크 복사하기</button>
+    <p style="margin:0;font-size:12px;color:#64748b;line-height:1.45;">설치해도 무료이며, 기존 링크로도 그대로 이용할 수 있습니다.</p>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -1763,18 +1899,205 @@
     }
   }, 6000);
 
-  const adModal = document.getElementById("ad-modal");
-  function openAdModal() { if (adModal) adModal.style.display = "flex"; }
-  function closeAdModal() { if (adModal) adModal.style.display = "none"; }
+  // ad-modal 은 스크립트 뒤에 있어 실행 시점엔 아직 없으므로 사용할 때 찾는다
+  function getAdModal() { return document.getElementById("ad-modal"); }
+  function openAdModal() { const m = getAdModal(); if (m) m.style.display = "flex"; }
+  function closeAdModal() { const m = getAdModal(); if (m) m.style.display = "none"; }
   const openAdBtn = document.getElementById("open-ad-modal");
   const rollingSlot = document.getElementById("rolling-ad-slot");
   const bottomSlot = document.getElementById("bottom-ad-slot");
-  const closeAdBtn = document.getElementById("close-ad-modal");
   if (openAdBtn) openAdBtn.addEventListener("click", openAdModal);
   if (rollingSlot) rollingSlot.addEventListener("click", openAdModal);
   if (bottomSlot) bottomSlot.addEventListener("click", openAdModal);
-  if (closeAdBtn) closeAdBtn.addEventListener("click", closeAdModal);
-  if (adModal) adModal.addEventListener("click", (e) => { if (e.target === adModal) closeAdModal(); });
+  document.addEventListener("click", (e) => {
+    const m = getAdModal();
+    if (!m) return;
+    if (e.target === m) closeAdModal();
+    else if (e.target && e.target.closest && e.target.closest("#close-ad-modal")) closeAdModal();
+  });
+
+  // ---- PWA: 휴대폰 바탕화면 앱 설치 ----
+  const installBanner = document.getElementById("install-banner");
+  const installBtn = document.getElementById("install-btn");
+  const installGuideModal = document.getElementById("install-guide-modal");
+  const installGuideBody = document.getElementById("install-guide-body");
+  const installCloseBtn = document.getElementById("close-install-guide");
+  const installCopyBtn = document.getElementById("install-copy-link");
+  let deferredPrompt = null;
+
+  function isStandaloneMode() {
+    try {
+      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+        window.navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  function canShowInstallBanner() {
+    const proto = location.protocol;
+    if (proto !== "https:" && proto !== "http:") return false; // pickle 미니앱 등
+    if (window.top !== window.self) return false; // 내장 프레임
+    if (isStandaloneMode()) return false; // 이미 앱으로 열림
+    return true;
+  }
+  function refreshInstallBanner() {
+    if (!installBanner) return;
+    installBanner.hidden = !canShowInstallBanner();
+  }
+
+  function detectInstallEnv() {
+    const ua = navigator.userAgent || "";
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+    if (/KAKAOTALK/i.test(ua)) return "kakao";
+    if (/Instagram|FBAN|FBAV|NAVER\(inapp|Line\//i.test(ua)) return "inapp";
+    if (isIOS) return /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua) ? "ios" : "ios-other";
+    if (/SamsungBrowser/i.test(ua)) return "samsung";
+    if (/Android/i.test(ua)) return "android";
+    if (/Chrome|Edg/i.test(ua)) return "desktop";
+    return "other";
+  }
+
+  function stepList(steps) {
+    return "<ol class='install-steps'>" + steps.map((s, i) =>
+      "<li><span class='step-num'>" + (i + 1) + "</span><span>" + s + "</span></li>"
+    ).join("") + "</ol>";
+  }
+
+  function buildInstallGuide() {
+    const env = detectInstallEnv();
+    if (env === "kakao" || env === "inapp") {
+      return "<div class='install-warn'>지금은 카카오톡·앱 안에서 열려 있어서 <strong>바로 설치가 안 돼요.</strong><br/>크롬(또는 삼성인터넷)으로 한 번만 열면 됩니다.</div>" +
+        stepList([
+          "화면 오른쪽 위 <strong>⋮</strong> (또는 아래 <strong>⋮</strong>·공유 버튼)를 누릅니다.",
+          "<strong>다른 브라우저로 열기</strong>를 누르고 <strong>Chrome(크롬)</strong>을 고릅니다. (없으면 아래 [링크 복사하기]를 눌러 크롬 주소창에 붙여넣으세요)",
+          "크롬으로 열린 화면에서 파란색 <strong>[앱 설치하기]</strong> 버튼을 누르고 <strong>설치</strong>를 고릅니다."
+        ]);
+    }
+    if (env === "ios") {
+      return "<div class='install-warn'>아이폰은 <strong>Safari</strong>에서 홈 화면에 추가할 수 있어요.</div>" +
+        stepList([
+          "Safari 화면 아래 가운데 <strong>공유 버튼(⬆️ 네모)</strong>을 누릅니다.",
+          "목록을 내려 <strong>[홈 화면에 추가]</strong>를 누릅니다.",
+          "오른쪽 위 <strong>[추가]</strong>를 누르면 바탕화면에 경비대근24 아이콘이 생깁니다."
+        ]);
+    }
+    if (env === "ios-other") {
+      return "<div class='install-warn'>아이폰은 <strong>Safari</strong>에서 열어야 홈 화면에 추가할 수 있어요.</div>" +
+        stepList([
+          "아래 <strong>[링크 복사하기]</strong>를 누릅니다.",
+          "<strong>Safari</strong>를 열어 주소창에 붙여넣고 들어갑니다.",
+          "아래 가운데 <strong>공유 버튼</strong> → <strong>[홈 화면에 추가]</strong> → <strong>[추가]</strong>를 누릅니다."
+        ]);
+    }
+    if (env === "samsung") {
+      return stepList([
+        "삼성인터넷 오른쪽 아래 <strong>≡ 메뉴</strong>를 누릅니다.",
+        "<strong>[현재 페이지 추가]</strong> 또는 <strong>[홈 화면에 추가]</strong>를 누릅니다.",
+        "<strong>[추가]</strong>를 누르면 바탕화면에 경비대근24 아이콘이 생깁니다."
+      ]);
+    }
+    if (env === "android") {
+      return stepList([
+        "크롬 오른쪽 위 <strong>⋮</strong>를 누릅니다.",
+        "<strong>[홈 화면에 추가]</strong> 또는 <strong>[앱 설치]</strong>를 누릅니다.",
+        "<strong>[설치]</strong> 또는 <strong>[추가]</strong>를 누르면 바탕화면에 아이콘이 생깁니다."
+      ]);
+    }
+    if (env === "desktop") {
+      return stepList([
+        "크롬 주소창 오른쪽 <strong>설치 아이콘</strong>(모니터↓)을 누르거나, 오른쪽 위 <strong>⋮</strong> → <strong>[캐스트, 저장 및 공유]</strong> → <strong>[페이지를 앱으로 설치]</strong>를 누릅니다.",
+        "<strong>[설치]</strong>를 누르면 내 컴퓨터 바탕화면·작업표시줄에 경비대근24 앱이 생깁니다."
+      ]);
+    }
+    return stepList([
+      "휴대폰 기본 브라우저(크롬·삼성인터넷·Safari)로 이 주소를 엽니다.",
+      "브라우저 메뉴에서 <strong>[앱 설치]</strong> 또는 <strong>[홈 화면에 추가]</strong>를 누릅니다."
+    ]);
+  }
+
+  function openInstallGuide() {
+    if (!installGuideModal || !installGuideBody) return;
+    installGuideBody.innerHTML = buildInstallGuide();
+    if (installCopyBtn) installCopyBtn.textContent = "🔗 링크 복사하기";
+    installGuideModal.classList.add("open");
+  }
+  function closeInstallGuide() {
+    if (installGuideModal) installGuideModal.classList.remove("open");
+  }
+  function copyPageLink() {
+    const url = location.href;
+    function done() {
+      if (installCopyBtn) installCopyBtn.textContent = "✅ 링크 복사 완료! (크롬·Safari 주소창에 붙여넣기)";
+      showToast("링크를 복사했습니다.");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+    } else {
+      fallbackCopy(url, done);
+    }
+  }
+  function fallbackCopy(text, done) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (ok) done();
+    } catch (e) {}
+  }
+
+  if (installBtn) {
+    installBtn.addEventListener("click", () => {
+      if (deferredPrompt) {
+        const p = deferredPrompt;
+        deferredPrompt = null;
+        try {
+          p.prompt();
+          if (p.userChoice && p.userChoice.then) {
+            p.userChoice.then((choice) => {
+              if (choice && choice.outcome === "accepted") {
+                if (installBanner) installBanner.hidden = true;
+                showToast("바탕화면에 설치를 시작합니다.");
+              } else {
+                showToast("나중에 [앱 설치하기]로 다시 설치할 수 있어요.");
+              }
+            }).catch(() => {});
+          }
+        } catch (e) { openInstallGuide(); }
+      } else {
+        openInstallGuide();
+      }
+    });
+  }
+  if (installCloseBtn) installCloseBtn.addEventListener("click", closeInstallGuide);
+  if (installCopyBtn) installCopyBtn.addEventListener("click", copyPageLink);
+  if (installGuideModal) installGuideModal.addEventListener("click", (e) => {
+    if (e.target === installGuideModal) closeInstallGuide();
+  });
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    refreshInstallBanner();
+  });
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    if (installBanner) installBanner.hidden = true;
+    showToast("바탕화면에 경비대근24 앱이 설치되었습니다.");
+  });
+  refreshInstallBanner();
+
+  // Service Worker 등록 (GitHub Pages https 에서만; 미니앱 등에서는 조용히 무시)
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", () => {
+      try {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      } catch (e) {}
+    });
+  }
 })();
 </script>
 
