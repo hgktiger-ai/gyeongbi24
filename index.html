@@ -1,0 +1,1740 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>경비대근24 — 경비원 긴급 대근 · 단기 매칭 (시제품)</title>
+  <style>
+    :root {
+      --navy: #1d4ed8;
+      --navy-2: #2563eb;
+      --gold: #f59e0b;
+      --red: #ea580c;
+      --green: #15803d;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    }
+    header {
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+      color: #fff;
+      padding: 18px 16px 14px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .badge-proto {
+      background: rgba(212, 155, 39, 0.2);
+      border: 1px solid var(--gold);
+      color: #ffd983;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    header p {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: #d6e1f2;
+    }
+    .sponsor-slot {
+      margin: 12px 14px 0;
+      background: #fff9ec;
+      border: 1.5px dashed var(--gold);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .sponsor-slot strong { color: #8a5a00; }
+    .sponsor-tag {
+      background: var(--gold);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 12px 14px 4px;
+    }
+    .tab-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 11px 8px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .alert-banner {
+      background: linear-gradient(135deg, #0f2342, #1c3a68);
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1.5px solid var(--gold);
+    }
+    .alert-banner h3 { margin: 0 0 4px; font-size: 15.5px; color: #ffd983; }
+    .alert-banner p { margin: 0 0 10px; font-size: 13px; color: #dbe7f7; }
+    .check-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .check-chip {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .check-chip.selected {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .consent-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #f3f6fb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .consent-box input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 6px;
+    }
+    .pay-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .valid-box {
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border: 1.5px solid var(--border);
+      background: #f3f6fb;
+    }
+    .valid-box.ok {
+      background: #eaf8f0;
+      border-color: #7cc99c;
+      color: #12613b;
+    }
+    .valid-box.bad {
+      background: #fdecec;
+      border-color: #e99a9a;
+      color: #a61f22;
+    }
+    .badge-cert {
+      display: inline-block;
+      background: #e7f6ee;
+      color: #12613b;
+      border: 1px solid #7cc99c;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-left: 4px;
+    }
+    .badge-valid {
+      display: inline-block;
+      background: #eaf3ff;
+      color: #1556a0;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .badge-active {
+      display: inline-block;
+      background: #fff4db;
+      color: #8a5a00;
+      border: 1px solid var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-left: 4px;
+    }
+    .cert-thumb {
+      margin-top: 6px;
+      max-width: 140px;
+      max-height: 100px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: block;
+      cursor: zoom-in;
+    }
+    .scan-bar {
+      display: none;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .scan-bar.show { display: flex; }
+    .scan-btn {
+      border: 1px solid var(--navy);
+      background: #fff;
+      color: var(--navy);
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .scan-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+    .scan-info {
+      font-size: 11.5px;
+      color: var(--green);
+      font-weight: 700;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .panel { display: none; padding: 10px 14px; }
+    .panel.active { display: block; }
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: var(--navy-2);
+      color: #fff;
+      border-color: var(--navy-2);
+    }
+    .job-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(15, 35, 66, 0.04);
+    }
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .urg {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #fdecec;
+      color: var(--red);
+    }
+    .urg.normal {
+      background: #eaf3ff;
+      color: #1556a0;
+    }
+    .verified {
+      font-size: 11.5px;
+      color: var(--green);
+      font-weight: 700;
+    }
+    .job-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      margin: 4px 0 6px;
+      color: var(--navy);
+    }
+    .job-meta {
+      font-size: 14px;
+      color: var(--text);
+      margin: 3px 0;
+    }
+    .pay {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--green);
+      margin-top: 8px;
+    }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+    }
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--navy);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 15.5px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+    }
+    .hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 35, 0.6);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--navy);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: none;
+      z-index: 100;
+      white-space: nowrap;
+    }
+    footer {
+      margin: 18px 14px 0;
+      padding: 12px;
+      background: #e9eff7;
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>🛡️ 경비대근24</h1>
+      <span class="badge-proto">0원 링크형 시제품</span>
+    </div>
+    <p>앱 설치 없이 링크로 바로 보는 경비원 긴급 대근 · 단기 일자리</p>
+  </header>
+
+  <div class="sponsor-slot">
+    <div>
+      <strong>[스폰서 배너 자리]</strong> 일반경비원 신임교육 24시간 · 강서/영등포 주말반 모집
+    </div>
+    <span class="sponsor-tag">광고 문의</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="jobs">🚨 대근 일자리</button>
+    <button class="tab-btn" data-tab="alert">🔔 급구 알림 신청</button>
+    <button class="tab-btn" data-tab="post">🏢 공고 올리기</button>
+    <button class="tab-btn" data-tab="manage">📋 인재풀·관리</button>
+  </div>
+
+  <!-- TAB 1: JOBS -->
+  <section id="tab-jobs" class="panel active">
+    <div class="alert-banner">
+      <h3>🔔 우리 동네 급구 대근 먼저 받기</h3>
+      <p>번호만 남기시면 내 동네 대근 자리 나올 때 카톡·문자로 바로 링크를 보내드려요.</p>
+      <button type="button" class="btn btn-gold" id="go-alert-btn" style="margin-top:0;padding:10px;font-size:14.5px;">10초 급구 알림 신청하기 →</button>
+    </div>
+    <div class="filter-row" id="region-filters">
+      <button class="chip active" data-region="전체">전체</button>
+      <button class="chip" data-region="서울 강서">서울 강서</button>
+      <button class="chip" data-region="서울 강남">서울 강남</button>
+      <button class="chip" data-region="서울 강북">서울 강북</button>
+      <button class="chip" data-region="서울 강동">서울 강동</button>
+      <button class="chip" data-region="경기 남부">경기 남부</button>
+      <button class="chip" data-region="경기 북부">경기 북부</button>
+      <button class="chip" data-region="경기 서부">경기 서부</button>
+      <button class="chip" data-region="경기 동부">경기 동부</button>
+      <button class="chip" data-region="인천">인천</button>
+    </div>
+    <div id="job-list"></div>
+  </section>
+
+  <!-- TAB 2: ALERT POOL -->
+  <section id="tab-alert" class="panel">
+    <div class="form-card">
+      <h2 style="margin:0 0 6px;font-size:18px;color:var(--navy);">🔔 급구 대근 문자·카톡 알림 신청</h2>
+      <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">앱 설치·회원가입 없이 10초만 남기시면, 희망 지역에 대근 자리가 뜰 때 가장 먼저 연락드립니다.</p>
+      <form id="alert-form">
+        <div class="field">
+          <label>성함 · 출생연도 (자동 이력서용)</label>
+          <div class="row-2">
+            <input id="al-name" required placeholder="성함 (예: 홍길동)" />
+            <select id="al-birth" class="birth-sel"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>거주지 (출근 가능 거리)</label>
+          <div class="row-2">
+            <select id="al-city" class="city-sel"></select>
+            <select id="al-gu" class="gu-sel"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>휴대폰 번호 (문자·카톡 수신용)</label>
+          <input id="al-phone" required placeholder="숫자만 입력 (예: 01012345678)" />
+        </div>
+        <div class="field">
+          <label>경비 경력 기간</label>
+          <select id="al-exp">
+            <option value="경력 5년 이상">경력 5년 이상</option>
+            <option value="경력 3~5년">경력 3~5년</option>
+            <option value="경력 1~3년">경력 1~3년</option>
+            <option value="경력 1년 미만">경력 1년 미만</option>
+            <option value="신규 (경력 없음)">신규 (경력 없음)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>출근 가능 지역 (여러 개 선택 가능)</label>
+          <div class="check-chips" id="al-regions">
+            <button type="button" class="check-chip selected" data-val="서울 강서">서울 강서</button>
+            <button type="button" class="check-chip" data-val="서울 강남">서울 강남</button>
+            <button type="button" class="check-chip" data-val="서울 강북">서울 강북</button>
+            <button type="button" class="check-chip" data-val="서울 강동">서울 강동</button>
+            <button type="button" class="check-chip" data-val="경기 남부">경기 남부</button>
+            <button type="button" class="check-chip" data-val="경기 북부">경기 북부</button>
+            <button type="button" class="check-chip" data-val="경기 서부">경기 서부</button>
+            <button type="button" class="check-chip" data-val="경기 동부">경기 동부</button>
+            <button type="button" class="check-chip" data-val="인천">인천</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>가능 근무 형태</label>
+          <select id="al-shift">
+            <option value="상관없음 (격일제·3교대·일근제·야간전담)">상관없음 (전체)</option>
+            <option value="격일제">격일제</option>
+            <option value="3교대">3교대</option>
+            <option value="일근제">일근제</option>
+            <option value="야간전담">야간전담</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>일반경비원 신임교육 이수일자 (년·월·일)</label>
+          <div class="row-3">
+            <select id="al-edu-y" class="yr-sel"></select>
+            <select id="al-edu-m" class="mo-sel"></select>
+            <select id="al-edu-d" class="dy-sel"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>최근 경비 근무 상태</label>
+          <select id="al-work-status">
+            <option value="재직중">현재 경비직 재직중 (유효)</option>
+            <option value="퇴직">경비직 퇴직 후 3년 이내 확인</option>
+            <option value="경력없음">경비 경력 없음 (신임교육만 이수)</option>
+          </select>
+        </div>
+        <div class="field" id="al-ret-wrap" style="display:none;">
+          <label>최근 경비직 퇴직일자 (년·월·일)</label>
+          <div class="row-3">
+            <select id="al-ret-y" class="yr-sel"></select>
+            <select id="al-ret-m" class="mo-sel"></select>
+            <select id="al-ret-d" class="dy-sel"></select>
+          </div>
+        </div>
+        <div id="al-valid-box" class="valid-box ok">🟢 배치신고 가능 (3년 내 유효)</div>
+        <div class="field">
+          <label>신임교육 이수증 사진 첨부 (선택 · 추천)</label>
+          <input id="al-cert-file" type="file" accept="image/*" style="padding:8px;font-size:13.5px;" />
+          <div class="hint">사진을 올리시면 <strong>[✔ 이수증 확인]</strong> 배지가 붙어 업체에서 1순위로 연락합니다. (주민번호 뒷자리 가리고 촬영 가능)</div>
+          <img id="al-cert-preview" class="cert-thumb" style="display:none;" alt="이수증 미리보기" />
+          <div id="al-scan-bar" class="scan-bar">
+            <button type="button" class="scan-btn active" id="al-scan-toggle">✨ 자동 스캔 보정 ON</button>
+            <button type="button" class="scan-btn" id="al-rot-btn">↻ 90° 회전</button>
+            <span id="al-scan-info" class="scan-info"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label>종이 이력서 사진 첨부 (선택)</label>
+          <input id="al-res-cert-file" type="file" accept="image/*" style="padding:8px;font-size:13.5px;" />
+          <div class="hint">파일이 없어도 위 입력만으로 <strong>모바일 이력서 카드</strong>가 자동 완성됩니다.</div>
+          <img id="al-res-cert-preview" class="cert-thumb" style="display:none;" alt="이력서 미리보기" />
+          <div id="al-res-scan-bar" class="scan-bar">
+            <button type="button" class="scan-btn active" id="al-res-scan-toggle">✨ 자동 스캔 보정 ON</button>
+            <button type="button" class="scan-btn" id="al-res-rot-btn">↻ 90° 회전</button>
+            <span id="al-res-scan-info" class="scan-info"></span>
+          </div>
+        </div>
+        <label class="consent-box">
+          <input type="checkbox" id="al-no-disq" required />
+          <span><strong>[필수]</strong> 경비업법 제10조 결격사유 및 성범죄 경력이 없으며, 현장 배치 시 경력조회 동의서 작성에 동의합니다.</span>
+        </label>
+        <label class="consent-box">
+          <input type="checkbox" id="al-consent" required />
+          <span><strong>[필수]</strong> 급구 대근 일자리 문자·카톡 알림 발송 및 연락처 보관에 동의합니다. (원하시면 언제든 수신 거부 가능 · 주민번호 미수집)</span>
+        </label>
+        <button type="submit" class="btn btn-primary">급구 알림 신청 완료하기</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- TAB 2: POST JOB -->
+  <section id="tab-post" class="panel">
+    <div class="form-card">
+      <h2 style="margin:0 0 10px;font-size:18px;color:var(--navy);">🏢 긴급 대근 공고 등록 (무료)</h2>
+      <div id="saved-company-bar" style="display:none;margin-bottom:12px;padding:10px;background:#f3f6fb;border:1px solid var(--border);border-radius:8px;">
+        <div style="font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:6px;">✔ 인증된 업체 원터치 태그 (눌러서 자동 입력)</div>
+        <div id="saved-company-chips" class="check-chips"></div>
+      </div>
+      <form id="post-form">
+        <div class="field">
+          <label>등록 구분</label>
+          <div class="check-chips" id="p-org-type-chips">
+            <button type="button" class="check-chip selected" data-org="company">🏢 경비업체 (사업자+허가번호)</button>
+            <button type="button" class="check-chip" data-org="self_apt">🏠 자치아파트 (고유번호·허가번호 불요)</button>
+          </div>
+          <input type="hidden" id="p-org-type" value="company" />
+        </div>
+        <div class="field">
+          <label id="p-company-label">경비업체명</label>
+          <input id="p-company" required placeholder="예: (주)OO종합관리" />
+        </div>
+        <div class="field">
+          <label id="p-bizno-label">사업자등록번호 (10자리 검증)</label>
+          <div style="display:flex;gap:6px;">
+            <input id="p-bizno" required placeholder="예: 000-00-00000" style="flex:1;" />
+            <button type="button" id="p-verify-btn" class="scan-btn" style="padding:0 12px;white-space:nowrap;">확인</button>
+          </div>
+          <div class="hint" id="p-bizno-hint">국세청 사업자번호 10자리 검증 · <button type="button" id="p-fill-sample" style="border:none;background:none;color:var(--navy);text-decoration:underline;padding:0;font-size:12px;cursor:pointer;">테스트용 유효번호 넣기</button></div>
+        </div>
+        <div class="field" id="p-permit-wrap">
+          <label>경비업 허가번호 (경찰청 등록 확인)</label>
+          <input id="p-permit" required placeholder="예: 서울청 제2021-123호 (숫자 3자리 이상)" />
+        </div>
+        <div id="p-verify-box" class="valid-box bad">🔴 사업자등록번호와 경비업 허가번호를 입력 후 [확인]을 눌러주세요.</div>
+        <div class="field">
+          <label>근무 현장명 · 동네</label>
+          <input id="p-site" required placeholder="예: OO동 OO아파트 정문초소" />
+        </div>
+        <div class="field">
+          <label>지역 (9개 권역)</label>
+          <select id="p-region">
+            <option value="서울 강서">서울 강서</option>
+            <option value="서울 강남">서울 강남</option>
+            <option value="서울 강북">서울 강북</option>
+            <option value="서울 강동">서울 강동</option>
+            <option value="경기 남부">경기 남부</option>
+            <option value="경기 북부">경기 북부</option>
+            <option value="경기 서부">경기 서부</option>
+            <option value="경기 동부">경기 동부</option>
+            <option value="인천">인천</option>
+          </select>
+        </div>
+        <div class="field">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+            <label style="margin:0;">대근 날짜 (여러 구간 추가 가능)</label>
+            <button type="button" id="add-date-range" class="scan-btn">+ 날짜 구간 추가</button>
+          </div>
+          <div id="date-ranges-box"></div>
+          <div class="hint">예: 12/18~19, 12/24~25처럼 중간에 끊긴 일정도 한 번에 추가할 수 있어요.</div>
+        </div>
+        <div class="field">
+          <label>근무 형태 · 시간</label>
+          <select id="p-shift-type" style="margin-bottom:8px;">
+            <option value="격일제">1. 격일제</option>
+            <option value="3교대">2. 3교대</option>
+            <option value="일근제">3. 일근제</option>
+            <option value="야간전담">4. 야간전담</option>
+            <option value="직접시간선택">5. 직접시간선택</option>
+          </select>
+          <div class="row-2">
+            <select id="p-time-start" class="hr-sel"></select>
+            <select id="p-time-end" class="hr-sel"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>일당 / 급여 (원)</label>
+          <div class="pay-chips" id="pay-chips" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+            <button type="button" class="chip" data-delta="100000" style="text-align:center;">+10만원</button>
+            <button type="button" class="chip" data-delta="50000" style="text-align:center;">+5만원</button>
+            <button type="button" class="chip" data-delta="10000" style="text-align:center;">+1만원</button>
+          </div>
+          <input id="p-pay" type="number" min="10000" step="1000" required value="0" placeholder="금액 입력 또는 위 버튼 누르기" />
+          <div class="hint">10만 · 5만 · 1만 원 버튼을 눌러 더하거나 직접 입력하세요.</div>
+        </div>
+        <div class="field">
+          <label>담당자명 · 직책</label>
+          <div class="row-2">
+            <input id="p-manager" required placeholder="성함 (예: 홍길동)" />
+            <input id="p-role" required placeholder="직책 (예: 이사 · 소장)" />
+          </div>
+        </div>
+        <div class="field">
+          <label>담당자 연락처 (지원자에게 공개)</label>
+          <input id="p-phone" type="tel" required placeholder="숫자만 입력 (예: 01012345678)" />
+        </div>
+        <div class="field">
+          <label>자격 요건 · 메모</label>
+          <input id="p-req" value="일반경비원 신임교육 이수증 필수 · 결격사유 없는 분" />
+        </div>
+        <button type="submit" class="btn btn-primary">공고 등록하고 공유 링크 만들기</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- TAB 4: MANAGE -->
+  <section id="tab-manage" class="panel">
+    <div class="form-card" style="margin-bottom:12px;">
+      <h2 style="margin:0 0 6px;font-size:17px;color:var(--navy);">📤 구직자 공유용 홍보 문구</h2>
+      <p style="margin:0 0 8px;font-size:13.5px;color:var(--muted);">오픈채팅방·카페·면접 대기자에게 아래 문구와 링크를 길게 눌러 복사해 보내면 구직자가 스스로 번호를 남깁니다.</p>
+      <div id="share-text-box" style="background:#f3f6fb;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:13px;word-break:break-all;user-select:text;">[경비대근24] 앱 설치 없이 10초 급구 대근 알림 신청 & 우리 동네 경비 단기 일자리 보기</div>
+    </div>
+    <div class="form-card" style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:17px;color:var(--navy);">🔔 알림 신청 인재풀 (<span id="pool-count">0</span>명)</h2>
+        <a id="csv-download" download="경비대근24_인재풀.csv" href="#" style="border:1px solid var(--navy);background:#fff;color:var(--navy);padding:5px 9px;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">엑셀(CSV) 저장</a>
+      </div>
+      <div id="pool-list"></div>
+    </div>
+    <div class="form-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="margin:0;font-size:17px;color:var(--navy);">📥 접수된 공고 지원자 내역</h2>
+        <button type="button" id="reset-btn" style="border:1px solid var(--border);background:#fff;padding:5px 9px;border-radius:6px;font-size:12px;cursor:pointer;">샘플 초기화</button>
+      </div>
+      <div id="apply-list"></div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>법적 운영 안내 (직업안정법 준수)</strong><br/>
+    • 본 서비스는 구인·구직 정보를 게시하는 <strong>직업정보제공사업</strong>(지방고용노동청 신고 대상) 구조로 운영되며, 운영자는 개별 면접·채용 알선·임금 협상에 개입하지 않습니다.<br/>
+    • 주민등록번호 등 민감 고유식별정보는 수집·저장하지 않으며, 시제품 입력값은 현재 브라우저에만 저장됩니다.
+  </footer>
+</div>
+
+<!-- APPLY MODAL -->
+<div class="modal-bg" id="apply-modal">
+  <div class="modal">
+    <h2 id="m-title">10초 간편 대근 지원</h2>
+    <p id="m-sub" style="margin:0 0 12px;font-size:13.5px;color:var(--muted);"></p>
+    <form id="apply-form">
+      <input type="hidden" id="a-job-id" />
+      <div class="field">
+        <label>성함 · 출생연도 (자동 이력서용)</label>
+        <div class="row-2">
+          <input id="a-name" required placeholder="성함 (예: 홍길동)" />
+          <select id="a-birth" class="birth-sel"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>휴대폰 번호</label>
+        <input id="a-phone" required placeholder="숫자만 입력 (예: 01012345678)" />
+      </div>
+      <div class="field">
+        <label>거주지 (출근 가능 거리)</label>
+        <div class="row-2">
+          <select id="a-city" class="city-sel"></select>
+          <select id="a-gu" class="gu-sel"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>경비 경력 기간</label>
+        <select id="a-exp">
+          <option value="경력 5년 이상">경력 5년 이상</option>
+          <option value="경력 3~5년">경력 3~5년</option>
+          <option value="경력 1~3년">경력 1~3년</option>
+          <option value="경력 1년 미만">경력 1년 미만</option>
+          <option value="신규 (경력 없음)">신규 (경력 없음)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>일반경비원 신임교육 이수일자 (년·월·일)</label>
+        <div class="row-3">
+          <select id="a-edu-y" class="yr-sel"></select>
+          <select id="a-edu-m" class="mo-sel"></select>
+          <select id="a-edu-d" class="dy-sel"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>최근 경비 근무 상태</label>
+        <select id="a-work-status">
+          <option value="재직중">현재 경비직 재직중 (유효)</option>
+          <option value="퇴직">경비직 퇴직 후 3년 이내 확인</option>
+          <option value="경력없음">경비 경력 없음 (신임교육만 이수)</option>
+        </select>
+      </div>
+      <div class="field" id="a-ret-wrap" style="display:none;">
+        <label>최근 경비직 퇴직일자 (년·월·일)</label>
+        <div class="row-3">
+          <select id="a-ret-y" class="yr-sel"></select>
+          <select id="a-ret-m" class="mo-sel"></select>
+          <select id="a-ret-d" class="dy-sel"></select>
+        </div>
+      </div>
+      <div id="a-valid-box" class="valid-box ok">🟢 배치신고 가능 (3년 내 유효)</div>
+      <div class="field">
+        <label>신임교육 이수증 사진 첨부 (선택 · 우선 매칭)</label>
+        <input id="a-cert-file" type="file" accept="image/*" style="padding:8px;font-size:13.5px;" />
+        <div class="hint">첨부 시 <strong>[✔ 이수증 확인]</strong> 배지가 붙어 담당자가 바로 신뢰합니다.</div>
+        <img id="a-cert-preview" class="cert-thumb" style="display:none;" alt="이수증 미리보기" />
+        <div id="a-scan-bar" class="scan-bar">
+          <button type="button" class="scan-btn active" id="a-scan-toggle">✨ 자동 스캔 보정 ON</button>
+          <button type="button" class="scan-btn" id="a-rot-btn">↻ 90° 회전</button>
+          <span id="a-scan-info" class="scan-info"></span>
+        </div>
+      </div>
+      <div class="field">
+        <label>종이 이력서 사진 첨부 (선택)</label>
+        <input id="a-res-cert-file" type="file" accept="image/*" style="padding:8px;font-size:13.5px;" />
+        <div class="hint">사진이 없어도 위 선택만으로 <strong>모바일 이력서 카드</strong>가 자동 생성됩니다.</div>
+        <img id="a-res-cert-preview" class="cert-thumb" style="display:none;" alt="이력서 미리보기" />
+        <div id="a-res-scan-bar" class="scan-bar">
+          <button type="button" class="scan-btn active" id="a-res-scan-toggle">✨ 자동 스캔 보정 ON</button>
+          <button type="button" class="scan-btn" id="a-res-rot-btn">↻ 90° 회전</button>
+          <span id="a-res-scan-info" class="scan-info"></span>
+        </div>
+      </div>
+      <label class="consent-box">
+        <input type="checkbox" id="a-no-disq" required />
+        <span><strong>[필수]</strong> 경비업법 제10조 결격사유 및 성범죄 경력이 없으며, 현장 배치 시 경력조회 동의서 작성에 동의합니다.</span>
+      </label>
+      <button type="submit" class="btn btn-primary">지원 완료 & 담당자 연락처 보기</button>
+      <button type="button" class="btn btn-outline" id="close-modal">닫기</button>
+    </form>
+  </div>
+</div>
+
+<!-- CERT ZOOM MODAL -->
+<div class="modal-bg" id="zoom-modal">
+  <div class="modal" style="max-width:520px;text-align:center;">
+    <h2 style="margin-bottom:10px;">📄 이수증 확대 확인</h2>
+    <img id="zoom-img" src="" alt="이수증 확대" style="width:100%;max-height:70vh;object-fit:contain;border-radius:8px;border:1px solid var(--border);background:#fff;" />
+    <button type="button" class="btn btn-primary" id="close-zoom" style="margin-top:12px;">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const STORE_KEY = "gyeongbi_sub_v4";
+  const defaultJobs = [
+    {
+      id: "j1",
+      urgent: true,
+      company: "(주)OO종합관리",
+      site: "OO동 OO아파트 정문초소",
+      region: "서울 강서",
+      schedule: "12/17(목) 07:00 ~ 12/18(금) 07:00 (24시간 격일)",
+      pay: 170000,
+      manager: "홍길동",
+      role: "이사",
+      phone: "010-0000-0000",
+      req: "일반경비원 신임교육 이수증 필수 · 식대 별도 지원"
+    },
+    {
+      id: "j2",
+      urgent: true,
+      company: "삼성건물관리(주)",
+      site: "서초잠원 OO오피스텔 야간전담",
+      region: "서울 강남",
+      schedule: "12/17(목) 22:00 ~ 12/18(금) 07:00 (야간)",
+      pay: 120000,
+      phone: "010-0000-1111",
+      req: "신임교육 이수자 · 로비 출입통제 및 순찰"
+    },
+    {
+      id: "j3",
+      urgent: false,
+      company: "대양시설관리",
+      site: "광교 OO지식산업센터 주간대근",
+      region: "경기 남부",
+      schedule: "12/18(금) 09:00 ~ 12/20(일) 18:00 (주간)",
+      pay: 110000,
+      phone: "010-0000-2222",
+      req: "주차 유도·출입 안내 경력자 우대"
+    }
+  ];
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.pool)) parsed.pool = [];
+        if (!Array.isArray(parsed.companies)) parsed.companies = [];
+        return parsed;
+      }
+    } catch (e) {}
+    return { jobs: defaultJobs, applies: [], pool: [], companies: [] };
+  }
+
+  function saveState(st) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  let state = loadState();
+  let selectedRegions = [];
+  let alCertData = "";
+  let aCertData = "";
+  let alResData = "";
+  let aResData = "";
+
+  const NOW_Y = 2026;
+  const NOW_M = 12;
+  const NOW_D = 16;
+
+  function initYearMonthSelects() {
+    document.querySelectorAll(".birth-sel").forEach(sel => {
+      let html = "";
+      for (let y = 1940; y <= 1990; y++) {
+        const age = NOW_Y - y;
+        html += `<option value="${y}년생(${age}세)" ${y === 1959 ? "selected" : ""}>${y}년생 (${age}세)</option>`;
+      }
+      sel.innerHTML = html;
+    });
+    document.querySelectorAll(".yr-sel").forEach(sel => {
+      let html = "";
+      for (let y = NOW_Y; y >= 2015; y--) {
+        html += `<option value="${y}" ${y === 2024 ? "selected" : ""}>${y}년</option>`;
+      }
+      sel.innerHTML = html;
+    });
+    document.querySelectorAll(".mo-sel").forEach(sel => {
+      let html = "";
+      for (let m = 1; m <= 12; m++) {
+        const mm = String(m).padStart(2, "0");
+        html += `<option value="${m}" ${m === 6 ? "selected" : ""}>${mm}월</option>`;
+      }
+      sel.innerHTML = html;
+    });
+    document.querySelectorAll(".dy-sel").forEach(sel => {
+      let html = "";
+      for (let d = 1; d <= 31; d++) {
+        const dd = String(d).padStart(2, "0");
+        html += `<option value="${d}" ${d === 15 ? "selected" : ""}>${dd}일</option>`;
+      }
+      sel.innerHTML = html;
+    });
+  }
+
+  function withinThreeYears(y, m, d) {
+    const dt = new Date(Number(y), Number(m) - 1, Number(d));
+    const cutoff = new Date(NOW_Y - 3, NOW_M - 1, NOW_D);
+    const today = new Date(NOW_Y, NOW_M - 1, NOW_D);
+    return dt >= cutoff && dt <= today;
+  }
+
+  function checkThreeYearValid(eduY, eduM, eduD, status, retY, retM, retD) {
+    const eduLabel = `${eduY}.${String(eduM).padStart(2, "0")}.${String(eduD).padStart(2, "0")} 이수`;
+    if (status === "재직중") {
+      return { valid: true, summary: `${eduLabel} · 현재 재직중`, text: "🟢 배치신고 가능 (현재 경비직 재직중 · 유효)" };
+    }
+    if (withinThreeYears(eduY, eduM, eduD)) {
+      return { valid: true, summary: `${eduLabel} (3년 이내)`, text: `🟢 배치신고 가능 (${eduLabel} · 3년 내 유효)` };
+    }
+    if (status === "퇴직") {
+      const retLabel = `${retY}.${String(retM).padStart(2, "0")}.${String(retD).padStart(2, "0")} 퇴직`;
+      if (withinThreeYears(retY, retM, retD)) {
+        return { valid: true, summary: `${eduLabel} · ${retLabel}`, text: `🟢 배치신고 가능 (${retLabel} · 3년 내 유효)` };
+      }
+      return { valid: false, summary: `${eduLabel} · ${retLabel}`, text: `🔴 재이수 필요 (이수·최근 퇴직 모두 3년 경과)` };
+    }
+    return { valid: false, summary: `${eduLabel} · 경력없음`, text: `🔴 재이수 필요 (신임교육 이수 후 3년 경과)` };
+  }
+
+  function bindValidPreview(prefix) {
+    const ey = document.getElementById(prefix + "-edu-y");
+    const em = document.getElementById(prefix + "-edu-m");
+    const ed = document.getElementById(prefix + "-edu-d");
+    const st = document.getElementById(prefix + "-work-status");
+    const rw = document.getElementById(prefix + "-ret-wrap");
+    const ry = document.getElementById(prefix + "-ret-y");
+    const rm = document.getElementById(prefix + "-ret-m");
+    const rd = document.getElementById(prefix + "-ret-d");
+    const box = document.getElementById(prefix + "-valid-box");
+
+    function update() {
+      rw.style.display = st.value === "퇴직" ? "block" : "none";
+      const res = checkThreeYearValid(ey.value, em.value, ed.value, st.value, ry.value, rm.value, rd.value);
+      box.textContent = res.text;
+      box.className = "valid-box " + (res.valid ? "ok" : "bad");
+      return res;
+    }
+    [ey, em, ed, st, ry, rm, rd].forEach(el => el.addEventListener("change", update));
+    update();
+    return update;
+  }
+
+  document.querySelectorAll("#pay-chips .chip").forEach(ch => {
+    ch.addEventListener("click", () => {
+      const input = document.getElementById("p-pay");
+      const cur = Number(input.value) || 0;
+      input.value = String(Math.max(10000, cur + Number(ch.dataset.delta)));
+    });
+  });
+
+  function saveVerifiedCompany(co) {
+    if (!co.company || !co.bizno) return;
+    if (co.orgType !== "self_apt" && !co.permit) return;
+    state.companies = (state.companies || []).filter(c => c.bizno !== co.bizno);
+    state.companies.unshift(co);
+    if (state.companies.length > 5) state.companies = state.companies.slice(0, 5);
+    saveState(state);
+    renderSavedCompanies();
+  }
+
+  function setPostOrgType(orgType) {
+    document.getElementById("p-org-type").value = orgType;
+    document.querySelectorAll("#p-org-type-chips .check-chip").forEach(ch => {
+      ch.classList.toggle("selected", ch.dataset.org === orgType);
+    });
+    const isSelf = orgType === "self_apt";
+    document.getElementById("p-company-label").textContent = isSelf ? "자치관리 아파트 · 건물명" : "경비업체명";
+    document.getElementById("p-company").placeholder = isSelf ? "예: OO아파트 관리사무소" : "예: (주)OO종합관리";
+    document.getElementById("p-bizno-label").textContent = isSelf ? "사업자고유번호 (10자리 · 경비업 허가 불요)" : "사업자등록번호 (10자리 검증)";
+    document.getElementById("p-permit-wrap").style.display = isSelf ? "none" : "block";
+    document.getElementById("p-permit").required = !isSelf;
+    companyVerified = false;
+    const vbox = document.getElementById("p-verify-box");
+    vbox.className = "valid-box bad";
+    vbox.textContent = isSelf
+      ? "🔴 아파트 사업자고유번호 10자리를 입력 후 [확인]을 눌러주세요. (경비업 허가번호 불필요)"
+      : "🔴 사업자등록번호와 경비업 허가번호를 입력 후 [확인]을 눌러주세요.";
+  }
+
+  document.querySelectorAll("#p-org-type-chips .check-chip").forEach(ch => {
+    ch.addEventListener("click", () => setPostOrgType(ch.dataset.org));
+  });
+
+  function applyCompanyToForm(c) {
+    setPostOrgType(c.orgType || "company");
+    document.getElementById("p-company").value = c.company || "";
+    document.getElementById("p-bizno").value = c.bizno || "";
+    document.getElementById("p-permit").value = c.permit || "";
+    if (c.manager) document.getElementById("p-manager").value = c.manager;
+    if (c.role) document.getElementById("p-role").value = c.role;
+    if (c.phone) document.getElementById("p-phone").value = c.phone;
+    runCompanyVerify();
+  }
+
+  function renderSavedCompanies() {
+    const bar = document.getElementById("saved-company-bar");
+    const box = document.getElementById("saved-company-chips");
+    const list = state.companies || [];
+    if (!list.length) {
+      bar.style.display = "none";
+      return;
+    }
+    bar.style.display = "block";
+    box.innerHTML = list.map((c, idx) =>
+      `<button type="button" class="check-chip ${idx === 0 ? "selected" : ""}" data-cidx="${idx}">✔ ${c.company}</button>`
+    ).join("") + `<button type="button" class="check-chip" id="new-company-btn">+ 새 업체</button>`;
+
+    box.querySelectorAll("[data-cidx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const c = list[Number(btn.dataset.cidx)];
+        if (c) applyCompanyToForm(c);
+      });
+    });
+    const nb = document.getElementById("new-company-btn");
+    if (nb) {
+      nb.addEventListener("click", () => {
+        document.getElementById("p-company").value = "";
+        document.getElementById("p-bizno").value = "";
+        document.getElementById("p-permit").value = "";
+        document.getElementById("p-manager").value = "";
+        document.getElementById("p-role").value = "";
+        document.getElementById("p-phone").value = "";
+        companyVerified = false;
+        const vbox = document.getElementById("p-verify-box");
+        vbox.className = "valid-box bad";
+        vbox.textContent = "🔴 새 업체의 사업자등록번호와 경비업 허가번호를 입력해 주세요.";
+      });
+    }
+  }
+
+  function estimateSkewAngle(srcCanvas) {
+    const w = 160;
+    const scale = w / srcCanvas.width;
+    const h = Math.max(40, Math.round(srcCanvas.height * scale));
+    const tmp = document.createElement("canvas");
+    tmp.width = w; tmp.height = h;
+    const tctx = tmp.getContext("2d");
+    tctx.drawImage(srcCanvas, 0, 0, w, h);
+    const data = tctx.getImageData(0, 0, w, h).data;
+    const lum = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) {
+      lum[i] = 255 - (0.299 * data[i*4] + 0.587 * data[i*4+1] + 0.114 * data[i*4+2]);
+    }
+    let bestAngle = 0, bestScore = -1;
+    for (let deg = -10; deg <= 10; deg += 1) {
+      const rad = deg * Math.PI / 180;
+      const cos = Math.cos(rad), sin = Math.sin(rad);
+      const cx = w / 2, cy = h / 2;
+      const rowSums = new Float32Array(h);
+      for (let y = 0; y < h; y += 2) {
+        let sum = 0;
+        for (let x = 0; x < w; x += 2) {
+          const sx = Math.round((x - cx) * cos + (y - cy) * sin + cx);
+          const sy = Math.round(-(x - cx) * sin + (y - cy) * cos + cy);
+          if (sx >= 0 && sx < w && sy >= 0 && sy < h) sum += lum[sy * w + sx];
+        }
+        rowSums[y] = sum;
+      }
+      let mean = 0, cnt = 0;
+      for (let y = 0; y < h; y += 2) { mean += rowSums[y]; cnt++; }
+      mean /= (cnt || 1);
+      let varSum = 0;
+      for (let y = 0; y < h; y += 2) { const d = rowSums[y] - mean; varSum += d * d; }
+      if (varSum > bestScore) { bestScore = varSum; bestAngle = deg; }
+    }
+    return bestAngle;
+  }
+
+  function enhanceDocumentCanvas(canvas) {
+    const w = canvas.width, h = canvas.height;
+    const ctx = canvas.getContext("2d");
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+    const n = w * h;
+
+    // 1. Estimate 5th and 92nd luminance percentiles for clean white-paper stretch
+    const hist = new Uint32Array(256);
+    for (let i = 0; i < n; i++) {
+      const y = Math.round(0.299 * d[i*4] + 0.587 * d[i*4+1] + 0.114 * d[i*4+2]);
+      hist[y]++;
+    }
+    let acc = 0, low = 0, high = 255;
+    for (let v = 0; v < 256; v++) {
+      acc += hist[v];
+      if (acc >= n * 0.04 && low === 0) low = v;
+      if (acc >= n * 0.90) { high = v; break; }
+    }
+    if (high - low < 40) { low = 20; high = 230; }
+    const range = high - low;
+
+    // Contrast-stretched copy for sharpening
+    const stretched = new Uint8ClampedArray(d.length);
+    for (let i = 0; i < n; i++) {
+      const idx = i * 4;
+      for (let c = 0; c < 3; c++) {
+        let val = ((d[idx + c] - low) * 255) / range;
+        if (val > 215) val = 215 + (val - 215) * 1.4; // brighten paper background
+        stretched[idx + c] = Math.max(0, Math.min(255, val));
+      }
+      stretched[idx + 3] = 255;
+    }
+
+    // 2. Mild 3x3 Sharpen kernel blended 50% for crisp text
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const idx = (y * w + x) * 4;
+        for (let c = 0; c < 3; c++) {
+          const center = stretched[idx + c];
+          const sharp = 5 * center
+            - stretched[((y - 1) * w + x) * 4 + c]
+            - stretched[((y + 1) * w + x) * 4 + c]
+            - stretched[(y * w + (x - 1)) * 4 + c]
+            - stretched[(y * w + (x + 1)) * 4 + c];
+          const blended = center * 0.55 + sharp * 0.45;
+          d[idx + c] = Math.max(0, Math.min(255, blended));
+        }
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+
+  function processCertImage(img, rotDeg, scanOn) {
+    const maxDim = 640;
+    const swap = (rotDeg % 180) !== 0;
+    const baseW = swap ? img.height : img.width;
+    const baseH = swap ? img.width : img.height;
+    const scale = Math.max(baseW, baseH) > maxDim ? maxDim / Math.max(baseW, baseH) : 1;
+    const cw = Math.round(baseW * scale);
+    const ch = Math.round(baseH * scale);
+
+    const rotCanvas = document.createElement("canvas");
+    rotCanvas.width = cw; rotCanvas.height = ch;
+    const rctx = rotCanvas.getContext("2d");
+    rctx.fillStyle = "#ffffff";
+    rctx.fillRect(0, 0, cw, ch);
+    rctx.save();
+    rctx.translate(cw / 2, ch / 2);
+    rctx.rotate(rotDeg * Math.PI / 180);
+    const dw = Math.round(img.width * scale);
+    const dh = Math.round(img.height * scale);
+    rctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+    rctx.restore();
+
+    let skew = 0;
+    if (scanOn) {
+      skew = estimateSkewAngle(rotCanvas);
+      const out = document.createElement("canvas");
+      out.width = cw; out.height = ch;
+      const octx = out.getContext("2d");
+      octx.fillStyle = "#ffffff";
+      octx.fillRect(0, 0, cw, ch);
+      octx.save();
+      octx.translate(cw / 2, ch / 2);
+      octx.rotate(skew * Math.PI / 180);
+      octx.drawImage(rotCanvas, -cw / 2, -ch / 2);
+      octx.restore();
+      enhanceDocumentCanvas(out);
+      return { dataUrl: out.toDataURL("image/jpeg", 0.72), skew };
+    }
+    return { dataUrl: rotCanvas.toDataURL("image/jpeg", 0.72), skew: 0 };
+  }
+
+  function bindCertScanner(prefix, onResult) {
+    const fileEl = document.getElementById(prefix + "-cert-file");
+    const prevEl = document.getElementById(prefix + "-cert-preview");
+    const barEl = document.getElementById(prefix + "-scan-bar");
+    const toggleBtn = document.getElementById(prefix + "-scan-toggle");
+    const rotBtn = document.getElementById(prefix + "-rot-btn");
+    const infoEl = document.getElementById(prefix + "-scan-info");
+
+    let curImg = null, rotDeg = 0, scanOn = true;
+
+    function render() {
+      if (!curImg) {
+        prevEl.style.display = "none";
+        barEl.classList.remove("show");
+        onResult("");
+        return;
+      }
+      const res = processCertImage(curImg, rotDeg, scanOn);
+      prevEl.src = res.dataUrl;
+      prevEl.style.display = "block";
+      barEl.classList.add("show");
+      toggleBtn.classList.toggle("active", scanOn);
+      toggleBtn.textContent = scanOn ? "✨ 자동 스캔 보정 ON" : "원본 보기";
+      infoEl.textContent = scanOn
+        ? (res.skew !== 0 ? `자동 수평(${res.skew > 0 ? "+" : ""}${res.skew}°) · 선명화 완료` : "수평 양호 · 선명화 완료")
+        : "보정 꺼짐";
+      onResult(res.dataUrl);
+    }
+
+    fileEl.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) { curImg = null; render(); return; }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => { curImg = img; rotDeg = 0; scanOn = true; render(); };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    toggleBtn.addEventListener("click", () => { scanOn = !scanOn; render(); });
+    rotBtn.addEventListener("click", () => { rotDeg = (rotDeg + 90) % 360; render(); });
+    prevEl.addEventListener("click", () => {
+      if (!prevEl.src) return;
+      document.getElementById("zoom-img").src = prevEl.src;
+      document.getElementById("zoom-modal").classList.add("open");
+    });
+
+    return () => { curImg = null; rotDeg = 0; scanOn = true; render(); };
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => { t.style.display = "none"; }, 2400);
+  }
+
+  function renderJobs() {
+    const box = document.getElementById("job-list");
+    const list = state.jobs.filter(j => selectedRegions.length === 0 || selectedRegions.includes(j.region));
+    if (!list.length) {
+      box.innerHTML = '<div class="job-card"><p style="margin:0;color:var(--muted);">해당 지역에 등록된 대근 공고가 없습니다.</p></div>';
+      return;
+    }
+    box.innerHTML = list.map(j => `
+      <article class="job-card">
+        <div class="job-top">
+          <span class="urg ${j.urgent ? "" : "normal"}">${j.urgent ? "🚨 긴급 대근" : "📅 단기 대근"}</span>
+          <span class="verified">${j.orgType === "self_apt" ? "✔ 자치관리 고유번호 확인" : "✔ 사업자 확인"} · ${j.company}</span>
+        </div>
+        <h3 class="job-title">${j.site}</h3>
+        <div class="job-meta">📍 <strong>지역</strong> ${j.region}</div>
+        <div class="job-meta">🕒 <strong>일시</strong> ${j.schedule}</div>
+        <div class="job-meta">📋 <strong>조건</strong> ${j.req}</div>
+        ${j.manager ? `<div class="job-meta">👤 <strong>담당</strong> ${j.manager} ${j.role || ""}</div>` : ""}
+        <div class="pay">일당 ${Number(j.pay).toLocaleString()}원</div>
+        <button class="btn btn-primary apply-open-btn" data-id="${j.id}">10초 간편 지원하기</button>
+      </article>
+    `).join("");
+
+    box.querySelectorAll(".apply-open-btn").forEach(btn => {
+      btn.addEventListener("click", () => openModal(btn.dataset.id));
+    });
+  }
+
+  function renderApplies() {
+    const box = document.getElementById("apply-list");
+    if (!state.applies.length) {
+      box.innerHTML = '<p style="margin:0;font-size:13.5px;color:var(--muted);">아직 접수된 지원 내역이 없습니다. 일자리 탭에서 10초 지원을 테스트해 보세요.</p>';
+      return;
+    }
+    const sorted = [...state.applies].sort((a, b) => ((b.certImg ? 2 : 0) + (b.isActiveGuard ? 1 : 0)) - ((a.certImg ? 2 : 0) + (a.isActiveGuard ? 1 : 0)));
+    box.innerHTML = sorted.map(a => `
+      <div style="border-top:1px solid var(--border);padding:12px 0;">
+        <div style="font-weight:800;color:var(--navy);font-size:15px;">
+          ${a.name} ${a.birth ? `· ${a.birth}` : ""} (${a.phone})
+        </div>
+        <div style="margin:4px 0;">
+          ${a.isActiveGuard ? '<span class="badge-active">✔ 현직 경비원</span>' : ''}
+          ${a.certImg ? '<span class="badge-cert">✔ 이수증 첨부 · 우선 매칭</span>' : ''}
+          ${a.resImg ? '<span class="badge-cert">✔ 이력서 첨부</span>' : ''}
+        </div>
+        <div style="font-size:13px;color:var(--text);">현장: ${a.site} · 거주: ${a.area}</div>
+        ${a.exp ? `<div style="font-size:13px;color:var(--navy-2);font-weight:700;margin-top:2px;">📄 경비 경력: ${a.exp}</div>` : ""}
+        <div style="margin-top:4px;"><span class="badge-valid">🟢 3년 내 유효 · ${a.edu} · 결격없음 확인</span> <span style="font-size:12px;color:var(--muted);">${a.time}</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${a.certImg ? `<img src="${a.certImg}" class="cert-thumb" alt="이수증" />` : ''}
+          ${a.resImg ? `<img src="${a.resImg}" class="cert-thumb" alt="이력서" />` : ''}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function openModal(jobId) {
+    const job = state.jobs.find(j => j.id === jobId);
+    if (!job) return;
+    document.getElementById("a-job-id").value = job.id;
+    document.getElementById("m-title").textContent = job.site + " 지원";
+    document.getElementById("m-sub").textContent = job.company + " · 일당 " + Number(job.pay).toLocaleString() + "원";
+    document.getElementById("apply-modal").classList.add("open");
+  }
+
+  document.getElementById("close-modal").addEventListener("click", () => {
+    document.getElementById("apply-modal").classList.remove("open");
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  document.querySelectorAll("#region-filters .chip").forEach(ch => {
+    ch.addEventListener("click", () => {
+      const reg = ch.dataset.region;
+      const allBtn = document.querySelector('#region-filters .chip[data-region="전체"]');
+      if (reg === "전체") {
+        selectedRegions = [];
+        document.querySelectorAll("#region-filters .chip").forEach(c => c.classList.remove("active"));
+        allBtn.classList.add("active");
+      } else {
+        allBtn.classList.remove("active");
+        ch.classList.toggle("active");
+        selectedRegions = Array.from(document.querySelectorAll("#region-filters .chip.active"))
+          .map(c => c.dataset.region)
+          .filter(r => r !== "전체");
+        if (selectedRegions.length === 0) allBtn.classList.add("active");
+      }
+      renderJobs();
+    });
+  });
+
+  function validateBizNo(raw) {
+    const digits = String(raw || "").replace(/[^0-9]/g, "");
+    if (digits.length !== 10) return false;
+    if (digits === "0000000000") return true;
+    const w = [1, 3, 7, 1, 3, 7, 1, 3, 5];
+    let sum = 0;
+    for (let i = 0; i < 9; i++) sum += Number(digits[i]) * w[i];
+    sum += Math.floor((Number(digits[8]) * 5) / 10);
+    const check = (10 - (sum % 10)) % 10;
+    return check === Number(digits[9]);
+  }
+
+  function validatePermit(raw) {
+    const s = String(raw || "").trim();
+    const digits = s.replace(/[^0-9]/g, "");
+    return s.length >= 4 && digits.length >= 3;
+  }
+
+  let companyVerified = false;
+  function runCompanyVerify() {
+    const orgType = document.getElementById("p-org-type").value;
+    const isSelf = orgType === "self_apt";
+    const biz = document.getElementById("p-bizno").value;
+    const permit = document.getElementById("p-permit").value;
+    const box = document.getElementById("p-verify-box");
+    const digits = String(biz || "").replace(/[^0-9]/g, "");
+    const bizOk = isSelf ? (digits.length === 10) : validateBizNo(biz);
+    const perOk = isSelf ? true : validatePermit(permit);
+    if (bizOk && perOk) {
+      companyVerified = true;
+      box.className = "valid-box ok";
+      box.textContent = isSelf
+        ? "🟢 자치관리 아파트 사업자고유번호 확인 완료 (경비업 허가번호 불필요)"
+        : "🟢 사업자번호 체크섬 및 경비업 허가번호 형식 확인 완료 (시제품 검증 통과)";
+    } else {
+      companyVerified = false;
+      box.className = "valid-box bad";
+      const msgs = [];
+      if (!bizOk) msgs.push(isSelf ? "올바른 10자리 사업자고유번호가 아닙니다" : "올바른 10자리 사업자번호가 아닙니다");
+      if (!perOk) msgs.push("경비업 허가번호를 입력해 주세요");
+      box.textContent = "🔴 확인 실패: " + msgs.join(" · ");
+    }
+    return companyVerified;
+  }
+
+  function formatPhoneAuto(val) {
+    const d = String(val || "").replace(/[^0-9]/g, "").slice(0, 11);
+    if (d.startsWith("02")) {
+      if (d.length <= 2) return d;
+      if (d.length <= 5) return d.slice(0, 2) + "-" + d.slice(2);
+      if (d.length <= 9) return d.slice(0, 2) + "-" + d.slice(2, 5) + "-" + d.slice(5);
+      return d.slice(0, 2) + "-" + d.slice(2, 6) + "-" + d.slice(6);
+    }
+    if (d.length <= 3) return d;
+    if (d.length <= 7) return d.slice(0, 3) + "-" + d.slice(3);
+    return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+  }
+
+  function formatBizAuto(val) {
+    const d = String(val || "").replace(/[^0-9]/g, "").slice(0, 10);
+    if (d.length <= 3) return d;
+    if (d.length <= 5) return d.slice(0, 3) + "-" + d.slice(3);
+    return d.slice(0, 3) + "-" + d.slice(3, 5) + "-" + d.slice(5);
+  }
+
+  ["al-phone", "p-phone", "a-phone"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.setAttribute("inputmode", "numeric");
+      el.addEventListener("input", () => { el.value = formatPhoneAuto(el.value); });
+    }
+  });
+  const bizEl = document.getElementById("p-bizno");
+  if (bizEl) {
+    bizEl.setAttribute("inputmode", "numeric");
+    bizEl.addEventListener("input", () => { bizEl.value = formatBizAuto(bizEl.value); });
+  }
+
+  document.getElementById("p-verify-btn").addEventListener("click", runCompanyVerify);
+  document.getElementById("p-bizno").addEventListener("input", () => { companyVerified = false; });
+  document.getElementById("p-permit").addEventListener("input", () => { companyVerified = false; });
+  document.getElementById("p-fill-sample").addEventListener("click", () => {
+    const isSelf = document.getElementById("p-org-type").value === "self_apt";
+    document.getElementById("p-bizno").value = isSelf ? "000-82-00000" : "000-00-00000";
+    if (!isSelf) document.getElementById("p-permit").value = "서울청 제0000-000호";
+    runCompanyVerify();
+  });
+
+  function addDateRangeRow(startVal, endVal) {
+    const box = document.getElementById("date-ranges-box");
+    const row = document.createElement("div");
+    row.className = "date-range-row";
+    row.style.cssText = "display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-bottom:6px;align-items:center;";
+    row.innerHTML = `
+      <input type="date" class="dr-start" required value="${startVal || "2026-12-17"}" />
+      <input type="date" class="dr-end" required value="${endVal || "2026-12-18"}" />
+      <button type="button" class="dr-del" style="border:1px solid var(--border);background:#fff;color:var(--red);border-radius:8px;padding:10px 10px;font-weight:800;cursor:pointer;">×</button>
+    `;
+    row.querySelector(".dr-del").addEventListener("click", () => {
+      if (box.querySelectorAll(".date-range-row").length <= 1) {
+        showToast("최소 1개 날짜 구간은 필요합니다.");
+        return;
+      }
+      row.remove();
+    });
+    box.appendChild(row);
+  }
+
+  document.getElementById("add-date-range").addEventListener("click", () => {
+    addDateRangeRow("2026-12-24", "2026-12-25");
+  });
+
+  function initScheduleFilters() {
+    const ts = document.getElementById("p-time-start");
+    const te = document.getElementById("p-time-end");
+    let opts = "";
+    for (let h = 0; h < 24; h++) {
+      const hh = String(h).padStart(2, "0") + ":00";
+      opts += `<option value="${hh}">${hh}</option>`;
+    }
+    ts.innerHTML = opts;
+    te.innerHTML = opts;
+
+    const drBox = document.getElementById("date-ranges-box");
+    drBox.innerHTML = "";
+    addDateRangeRow("2026-12-17", "2026-12-18");
+    ts.value = "07:00";
+    te.value = "07:00";
+
+    document.getElementById("p-shift-type").addEventListener("change", (e) => {
+      const v = e.target.value;
+      if (v === "격일제") { ts.value = "07:00"; te.value = "07:00"; }
+      else if (v === "3교대") { ts.value = "07:00"; te.value = "15:00"; }
+      else if (v === "일근제") { ts.value = "09:00"; te.value = "18:00"; }
+      else if (v === "야간전담") { ts.value = "22:00"; te.value = "07:00"; }
+    });
+  }
+  initScheduleFilters();
+
+  function formatKoDate(iso) {
+    if (!iso) return "";
+    const d = new Date(iso + "T00:00:00");
+    const days = ["일", "월", "화", "수", "목", "금", "토"];
+    return `${d.getMonth() + 1}/${d.getDate()}(${days[d.getDay()]})`;
+  }
+
+  document.getElementById("post-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!runCompanyVerify()) {
+      showToast("사업자등록번호·경비업 허가번호 [업체 확인]을 먼저 통과해야 합니다.");
+      return;
+    }
+    const orgType = document.getElementById("p-org-type").value;
+    const coName = document.getElementById("p-company").value.trim();
+    const bizNo = document.getElementById("p-bizno").value.trim();
+    const permitNo = orgType === "self_apt" ? "" : document.getElementById("p-permit").value.trim();
+    const managerName = document.getElementById("p-manager").value.trim();
+    const managerRole = document.getElementById("p-role").value.trim();
+    const phoneNo = document.getElementById("p-phone").value.trim();
+    saveVerifiedCompany({ orgType, company: coName, bizno: bizNo, permit: permitNo, manager: managerName, role: managerRole, phone: phoneNo });
+
+    const ranges = Array.from(document.querySelectorAll("#date-ranges-box .date-range-row")).map(r => {
+      const s = formatKoDate(r.querySelector(".dr-start").value);
+      const en = formatKoDate(r.querySelector(".dr-end").value);
+      return `${s}~${en}`;
+    });
+    const ts = document.getElementById("p-time-start").value;
+    const te = document.getElementById("p-time-end").value;
+    const st = document.getElementById("p-shift-type").value;
+    const scheduleStr = `${ranges.join(", ")} · ${ts}~${te} (${st})`;
+
+    const newJob = {
+      id: "j" + Date.now(),
+      urgent: true,
+      orgType,
+      company: coName,
+      site: document.getElementById("p-site").value.trim(),
+      region: document.getElementById("p-region").value,
+      schedule: scheduleStr,
+      pay: Number(document.getElementById("p-pay").value),
+      manager: managerName,
+      role: managerRole,
+      phone: phoneNo,
+      req: document.getElementById("p-req").value.trim()
+    };
+    state.jobs.unshift(newJob);
+    saveState(state);
+    renderJobs();
+    e.target.reset();
+    document.getElementById("p-pay").value = "170000";
+    initScheduleFilters();
+    if ((state.companies || []).length) applyCompanyToForm(state.companies[0]);
+    document.querySelector('.tab-btn[data-tab="jobs"]').click();
+    showToast("업체 확인 완료! 다음부터는 업체 정보가 자동 태그됩니다.");
+  });
+
+  renderSavedCompanies();
+  if ((state.companies || []).length) applyCompanyToForm(state.companies[0]);
+
+  const AREA_MAP = {
+    "서울": ["강남구","강동구","강북구","강서구","관악구","광진구","구로구","금천구","노원구","도봉구","동대문구","동작구","마포구","서대문구","서초구","성동구","성북구","송파구","양천구","영등포구","용산구","은평구","종로구","중구","중랑구"],
+    "경기": ["고양시","과천시","광명시","광주시","구리시","군포시","김포시","남양주시","동두천시","부천시","성남시","수원시","시흥시","안산시","안성시","안양시","양주시","양평군","여주시","오산시","용인시","의왕시","의정부시","이천시","파주시","평택시","포천시","하남시","화성시"],
+    "인천": ["계양구","남동구","동구","미추홀구","부평구","서구","연수구","중구","강화군","옹진군"]
+  };
+
+  function bindAreaSelect(prefix) {
+    const cityEl = document.getElementById(prefix + "-city");
+    const guEl = document.getElementById(prefix + "-gu");
+    if (!cityEl || !guEl) return;
+    cityEl.innerHTML = Object.keys(AREA_MAP).map(c => `<option value="${c}">${c}</option>`).join("");
+    function fillGu() {
+      const gus = AREA_MAP[cityEl.value] || [];
+      guEl.innerHTML = gus.map(g => `<option value="${g}">${g}</option>`).join("");
+    }
+    cityEl.addEventListener("change", fillGu);
+    fillGu();
+  }
+  bindAreaSelect("al");
+  bindAreaSelect("a");
+
+  initYearMonthSelects();
+  const updateAlValid = bindValidPreview("al");
+  const updateAValid = bindValidPreview("a");
+
+  const resetAlCert = bindCertScanner("al", (url) => { alCertData = url; });
+  const resetACert = bindCertScanner("a", (url) => { aCertData = url; });
+  const resetAlRes = bindCertScanner("al-res", (url) => { alResData = url; });
+  const resetARes = bindCertScanner("a-res", (url) => { aResData = url; });
+
+  document.getElementById("close-zoom").addEventListener("click", () => {
+    document.getElementById("zoom-modal").classList.remove("open");
+  });
+  document.addEventListener("click", (e) => {
+    if (e.target.classList && e.target.classList.contains("cert-thumb") && e.target.src) {
+      document.getElementById("zoom-img").src = e.target.src;
+      document.getElementById("zoom-modal").classList.add("open");
+    }
+  });
+
+  document.getElementById("apply-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const res = updateAValid();
+    if (!res.valid) {
+      showToast("신임교육 이수/퇴직 후 3년이 지나 지원할 수 없습니다.");
+      return;
+    }
+    const isActiveGuard = document.getElementById("a-work-status").value === "재직중";
+    const jobId = document.getElementById("a-job-id").value;
+    const job = state.jobs.find(j => j.id === jobId);
+    state.applies.unshift({
+      name: document.getElementById("a-name").value.trim(),
+      birth: document.getElementById("a-birth").value,
+      phone: document.getElementById("a-phone").value.trim(),
+      area: document.getElementById("a-city").value + " " + document.getElementById("a-gu").value,
+      exp: document.getElementById("a-exp").value,
+      edu: res.summary,
+      isActiveGuard,
+      certImg: aCertData || "",
+      resImg: aResData || "",
+      site: job ? job.site : "-",
+      time: new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })
+    });
+    saveState(state);
+    renderApplies();
+    document.getElementById("apply-modal").classList.remove("open");
+    e.target.reset();
+    resetACert();
+    resetARes();
+    updateAValid();
+    showToast("지원 완료! 담당자(" + (job ? job.phone : "") + ")에게 바로 연락하세요.");
+  });
+
+  function renderPool() {
+    const box = document.getElementById("pool-list");
+    const cnt = document.getElementById("pool-count");
+    const csvLink = document.getElementById("csv-download");
+    const pool = [...(state.pool || [])].sort((a, b) => ((b.certImg ? 2 : 0) + (b.isActiveGuard ? 1 : 0)) - ((a.certImg ? 2 : 0) + (a.isActiveGuard ? 1 : 0)));
+    cnt.textContent = String(pool.length);
+
+    if (!pool.length) {
+      box.innerHTML = '<p style="margin:0;font-size:13.5px;color:var(--muted);">아직 알림 신청한 인원이 없습니다. "🔔 급구 알림 신청" 탭에서 테스트해 보세요.</p>';
+    } else {
+      box.innerHTML = pool.map(p => `
+        <div style="border-top:1px solid var(--border);padding:12px 0;">
+          <div style="font-weight:800;color:var(--navy);font-size:15px;">
+            ${p.name} ${p.birth ? `· ${p.birth}` : ""} (${p.phone})
+          </div>
+          <div style="margin:4px 0;">
+            ${p.isActiveGuard ? '<span class="badge-active">✔ 현직 경비원</span>' : ''}
+            ${p.certImg ? '<span class="badge-cert">✔ 이수증 첨부 · 1순위</span>' : ''}
+            ${p.resImg ? '<span class="badge-cert">✔ 이력서 첨부</span>' : ''}
+          </div>
+          <div style="font-size:13px;color:var(--text);">거주: ${p.area || "-"} · 희망: ${p.regions.join(", ")} · ${p.shift}</div>
+          ${p.exp ? `<div style="font-size:13px;color:var(--navy-2);font-weight:700;margin-top:2px;">📄 경비 경력: ${p.exp}</div>` : ""}
+          <div style="margin-top:4px;"><span class="badge-valid">🟢 3년 내 유효 · ${p.edu} · 결격없음 확인</span> <span style="font-size:12px;color:var(--muted);">수신동의 (${p.time})</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${p.certImg ? `<img src="${p.certImg}" class="cert-thumb" alt="이수증" />` : ''}
+            ${p.resImg ? `<img src="${p.resImg}" class="cert-thumb" alt="이력서" />` : ''}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    const header = "\uFEFF이름,출생연도,휴대폰번호,거주지,경비경력,희망지역,가능근무,현직여부,신임교육유효확인,이수증첨부,이력서첨부,결격없음동의,수신동의,신청일시\n";
+    const rows = pool.map(p =>
+      [p.name, p.birth || "", p.phone, p.area || "", p.exp || "", p.regions.join(" / "), p.shift, p.isActiveGuard ? "현직경비원" : "일반", p.edu, p.certImg ? "첨부완료" : "미첨부", p.resImg ? "첨부완료" : "미첨부", "동의", "동의", p.time]
+        .map(v => '"' + String(v).replace(/"/g, '""') + '"')
+        .join(",")
+    ).join("\n");
+    const blob = new Blob([header + rows], { type: "text/csv;charset=utf-8;" });
+    csvLink.href = URL.createObjectURL(blob);
+  }
+
+  document.getElementById("go-alert-btn").addEventListener("click", () => {
+    document.querySelector('.tab-btn[data-tab="alert"]').click();
+  });
+
+  document.querySelectorAll("#al-regions .check-chip").forEach(ch => {
+    ch.addEventListener("click", () => ch.classList.toggle("selected"));
+  });
+
+  document.getElementById("alert-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const res = updateAlValid();
+    if (!res.valid) {
+      showToast("신임교육 이수/퇴직 후 3년이 지나 재이수가 필요합니다.");
+      return;
+    }
+    const regions = Array.from(document.querySelectorAll("#al-regions .check-chip.selected")).map(c => c.dataset.val);
+    if (!regions.length) {
+      showToast("출근 가능 지역을 1개 이상 선택해 주세요.");
+      return;
+    }
+    const isActiveGuard = document.getElementById("al-work-status").value === "재직중";
+    state.pool = state.pool || [];
+    state.pool.unshift({
+      name: document.getElementById("al-name").value.trim(),
+      birth: document.getElementById("al-birth").value,
+      area: document.getElementById("al-city").value + " " + document.getElementById("al-gu").value,
+      phone: document.getElementById("al-phone").value.trim(),
+      exp: document.getElementById("al-exp").value,
+      regions,
+      shift: document.getElementById("al-shift").value,
+      edu: res.summary,
+      isActiveGuard,
+      certImg: alCertData || "",
+      resImg: alResData || "",
+      time: new Date().toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+    });
+    saveState(state);
+    renderPool();
+    e.target.reset();
+    resetAlCert();
+    resetAlRes();
+    updateAlValid();
+    document.querySelector('.tab-btn[data-tab="manage"]').click();
+    showToast("알림 신청 완료! 인재풀에 등록되었습니다.");
+  });
+
+  document.getElementById("reset-btn").addEventListener("click", () => {
+    state = { jobs: defaultJobs, applies: [], pool: [] };
+    saveState(state);
+    renderJobs();
+    renderApplies();
+    renderPool();
+    showToast("샘플 데이터로 초기화했습니다.");
+  });
+
+  renderJobs();
+  renderApplies();
+  renderPool();
+})();
+</script>
+</body>
+</html>
