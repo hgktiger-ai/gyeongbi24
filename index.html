@@ -533,6 +533,27 @@
       margin-bottom: 10px;
       word-break: keep-all;
     }
+    .install-url {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 4px 0 10px;
+      padding: 10px 12px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #475569;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .install-url b {
+      font-size: 13px;
+      color: #1d4ed8;
+      word-break: break-all;
+      user-select: text;
+      -webkit-user-select: text;
+    }
     .install-copy-btn {
       width: 100%;
       border: 1.5px solid #1d4ed8;
@@ -2016,6 +2037,16 @@
   function openInstallGuide() {
     if (!installGuideModal || !installGuideBody) return;
     installGuideBody.innerHTML = buildInstallGuide();
+    // 클립보드가 막힌 화면(피클 미니앱·일부 인앱브라우저)에서도 길게 눌러 복사할 수 있게 주소를 보여 준다
+    const urlBox = document.createElement("div");
+    urlBox.className = "install-url";
+    const urlHint = document.createElement("span");
+    urlHint.textContent = "아래 주소를 길게 눌러 복사할 수 있어요";
+    const urlText = document.createElement("b");
+    urlText.textContent = location.href;
+    urlBox.appendChild(urlHint);
+    urlBox.appendChild(urlText);
+    installGuideBody.appendChild(urlBox);
     if (installCopyBtn) installCopyBtn.textContent = "🔗 링크 복사하기";
     installGuideModal.classList.add("open");
   }
@@ -2028,13 +2059,19 @@
       if (installCopyBtn) installCopyBtn.textContent = "✅ 링크 복사 완료! (크롬·Safari 주소창에 붙여넣기)";
       showToast("링크를 복사했습니다.");
     }
+    function fail() {
+      if (installCopyBtn) installCopyBtn.textContent = "⬇ 위 주소를 길게 눌러 복사하세요";
+      showToast("주소를 길게 눌러 복사해 주세요.");
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+      navigator.clipboard.writeText(url).then(done).catch(() => {
+        if (fallbackCopy(url)) done(); else fail();
+      });
     } else {
-      fallbackCopy(url, done);
+      if (fallbackCopy(url)) done(); else fail();
     }
   }
-  function fallbackCopy(text, done) {
+  function fallbackCopy(text) {
     try {
       const ta = document.createElement("textarea");
       ta.value = text;
@@ -2045,8 +2082,8 @@
       ta.select();
       const ok = document.execCommand("copy");
       document.body.removeChild(ta);
-      if (ok) done();
-    } catch (e) {}
+      return !!ok;
+    } catch (e) { return false; }
   }
 
   if (installBtn) {
