@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8" /><title>DB 연결 진단</title></head>
+<body>
+<pre id="out">running…</pre>
+<script>
+(async function () {
+  const out = document.getElementById("out");
+  const log = [];
+  const url = "https://cuddly-polecat-112111.upstash.io";
+  const token = "gQAAAAAAAbXvAAIgcDIzMGIyZjNmMDY2M2M0YjFkYjI0MTc5ZjIwYTAxM2NjZQ";
+  try {
+    log.push("origin=" + location.origin);
+    const t0 = Date.now();
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify(["MGET", "gyeongbi24:jobs", "gyeongbi24:applies", "gyeongbi24:pool"]),
+      cache: "no-store"
+    });
+    log.push("status=" + res.status + " in " + (Date.now() - t0) + "ms");
+    const txt = await res.text();
+    log.push("body=" + txt.slice(0, 300));
+  } catch (e) {
+    log.push("ERROR=" + (e && e.name) + ": " + (e && e.message));
+  }
+  out.textContent = log.join("\n");
+})();
+</script>
+</body></html>
