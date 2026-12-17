@@ -590,6 +590,155 @@
       font: inherit;
       cursor: pointer;
     }
+
+    /* ── 개인정보 보호 · 마감/삭제 · 잠금 UI ── */
+    .lock-note {
+      background: #f1f5f9;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 14px 12px;
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.5;
+      text-align: center;
+      word-break: keep-all;
+    }
+    .lock-note strong { color: #1d4ed8; }
+    .badge-closed {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .badge-sample {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .job-card.closed { opacity: 0.82; background: #f8fafc; }
+    .job-card.closed .job-title { color: #64748b; }
+    .btn[disabled], .btn:disabled {
+      background: #cbd5e1 !important;
+      border-color: #cbd5e1 !important;
+      color: #fff !important;
+      box-shadow: none !important;
+      cursor: default;
+    }
+    .manage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .manage-title { font-size: 14.5px; font-weight: 800; color: var(--navy); line-height: 1.35; }
+    .manage-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .manage-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mini-btn.primary { border-color: var(--navy); color: var(--navy); }
+    .mini-btn.danger { border-color: #fca5a5; color: #b91c1c; }
+    .mini-btn.warn { border-color: #fdba74; color: #b45309; }
+    .applicant-row {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .pii { font-weight: 800; color: var(--navy); font-size: 15px; word-break: break-all; }
+    .warn-box {
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 6px;
+      word-break: keep-all;
+    }
+    .warn-box.ok {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #166534;
+    }
+    .warn-box strong { font-weight: 800; }
+    .priv-warn {
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #9a3412;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin-top: 6px;
+      word-break: keep-all;
+    }
+    .consent-box.detail-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+    .link-btn {
+      border: 0;
+      background: none;
+      padding: 0;
+      color: var(--navy);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      font-size: 26px;
+      letter-spacing: 10px;
+      font-weight: 800;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+    }
+    .doc-body { font-size: 13px; line-height: 1.6; color: var(--text); word-break: keep-all; }
+    .doc-body h3 { font-size: 14px; margin: 12px 0 4px; color: var(--navy); }
+    .doc-body ul { margin: 4px 0 8px; padding-left: 18px; }
+    .doc-body li { margin-bottom: 3px; }
+    .doc-body table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 12.5px; }
+    .doc-body th, .doc-body td { border: 1px solid var(--border); padding: 6px 7px; text-align: left; vertical-align: top; }
+    .doc-body th { background: #f1f5f9; font-weight: 800; }
+    .doc-body .muted { color: var(--muted); font-size: 12px; }
+    .stat-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .stat-chip {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    footer .foot-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
@@ -741,11 +890,12 @@
             <select id="al-ret-d" class="dy-sel"></select>
           </div>
         </div>
-        <div id="al-valid-box" class="valid-box ok">🟢 배치신고 가능 (3년 내 유효)</div>
+        <div id="al-valid-box" class="valid-box ok">🟢 신임교육 요건 충족 (현재 재직중)</div>
         <div class="field">
           <label>신임교육 이수증 사진 첨부 (선택 · 추천)</label>
           <input id="al-cert-file" type="file" accept="image/*" style="padding:8px;font-size:13.5px;" />
-          <div class="hint">사진을 올리시면 <strong>[✔ 이수증 확인]</strong> 배지가 붙어 업체에서 1순위로 연락합니다. (주민번호 뒷자리 가리고 촬영 가능)</div>
+          <div class="hint">사진을 올리시면 <strong>[✔ 이수증 확인]</strong> 배지가 붙어 업체 담당자가 이수증을 바로 확인할 수 있습니다.</div>
+          <div class="priv-warn">⚠️ 사진에 <strong>주민등록번호 뒷자리(생년월일 뒤 7자리)가 보이면 반드시 가리고</strong> 올려주세요. 뒷자리가 보이면 업체에 그대로 전달됩니다.</div>
           <img id="al-cert-preview" class="cert-thumb" style="display:none;" alt="이수증 미리보기" />
           <div id="al-scan-bar" class="scan-bar">
             <button type="button" class="scan-btn active" id="al-scan-toggle">✨ 자동 스캔 보정 ON</button>
@@ -757,6 +907,7 @@
           <label>종이 이력서 사진 첨부 (선택)</label>
           <input id="al-res-cert-file" type="file" accept="image/*" style="padding:8px;font-size:13.5px;" />
           <div class="hint">파일이 없어도 위 입력만으로 <strong>모바일 이력서 카드</strong>가 자동 완성됩니다.</div>
+          <div class="priv-warn">⚠️ 이력서 사진에도 <strong>주민등록번호 뒷자리·상세 주소는 가리고</strong> 올려주세요.</div>
           <img id="al-res-cert-preview" class="cert-thumb" style="display:none;" alt="이력서 미리보기" />
           <div id="al-res-scan-bar" class="scan-bar">
             <button type="button" class="scan-btn active" id="al-res-scan-toggle">✨ 자동 스캔 보정 ON</button>
@@ -768,9 +919,13 @@
           <input type="checkbox" id="al-no-disq" required />
           <span><strong>[필수]</strong> 경비업법 제10조 결격사유 및 성범죄 경력이 없으며, 현장 배치 시 경력조회 동의서 작성에 동의합니다.</span>
         </label>
-        <label class="consent-box">
+        <label class="consent-box detail-btn">
           <input type="checkbox" id="al-consent" required />
-          <span><strong>[필수]</strong> 급구 대근 일자리 문자·카톡 알림 발송 및 연락처 보관에 동의합니다. (원하시면 언제든 수신 거부 가능 · 주민번호 미수집)</span>
+          <span>
+            <strong>[필수] 개인정보 수집·이용 및 구인업체 제공 동의</strong><br/>
+            <span style="font-size:12.5px;color:var(--muted);">성함·출생연도·연락처·거주지·경력·이수증 사진을 알림 매칭 목적으로 수집하며, 매칭 시 해당 구인업체에 제공합니다. 마감 후 30일 이내 파기. </span>
+            <button type="button" class="link-btn" data-consent-doc="pool">자세히 보기</button>
+          </span>
         </label>
         <button type="submit" class="btn btn-primary">급구 알림 신청 완료하기</button>
       </form>
@@ -852,6 +1007,11 @@
           </div>
         </div>
         <div class="field">
+          <label>근무 중 휴게(휴식 · 수면)시간 (시간)</label>
+          <input id="p-break" type="number" min="0" max="16" step="0.5" value="1" inputmode="decimal" />
+          <div class="hint">최저임금 계산은 <strong>휴게시간을 뺸 실제 근로시간</strong> 기준입니다. 격일제 24시간은 보통 8시간 안팼으로 봅니다.</div>
+        </div>
+        <div class="field">
           <label>일당 / 급여 (원)</label>
           <div class="pay-chips" id="pay-chips" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
             <button type="button" class="chip" data-delta="100000" style="text-align:center;">+10만원</button>
@@ -860,6 +1020,7 @@
           </div>
           <input id="p-pay" type="number" min="10000" step="1000" required value="0" placeholder="금액 입력 또는 위 버튼 누르기" />
           <div class="hint">10만 · 5만 · 1만 원 버튼을 눌러 더하거나 직접 입력하세요.</div>
+          <div id="p-minwage-box" class="warn-box">일당과 근무시간을 입력하면 최저임금 환산 시급을 바로 확인해 드립니다.</div>
         </div>
         <div class="field">
           <label>담당자명 · 직책</label>
@@ -876,6 +1037,22 @@
           <label>자격 요건 · 메모</label>
           <input id="p-req" value="일반경비원 신임교육 이수증 필수 · 결격사유 없는 분" />
         </div>
+        <div class="field" style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;padding:12px;">
+          <label>🔒 공고 관리 비밀번호 (숫자 4자리) <span style="color:var(--red);">*필수</span></label>
+          <div class="row-2">
+            <input id="p-pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="4자리 숫자" autocomplete="new-password" />
+            <input id="p-pin2" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="한 번 더" autocomplete="new-password" />
+          </div>
+          <div class="hint">이 비밀번호를 넣어야만 <strong>지원자 이름·연락처·이수증 사진</strong>을 열 수 있습니다. 비밀번호는 해시(SHA-256)로만 저장되어 분실 시 되찾을 수 없습니다.</div>
+        </div>
+        <label class="consent-box detail-btn">
+          <input type="checkbox" id="p-consent" required />
+          <span>
+            <strong>[필수] 구인 게시 및 담당자 연락처 공개 동의</strong><br/>
+            <span style="font-size:12.5px;color:var(--muted);">담당자 성함·직책·연락처가 구직자에게 공개되며, 최저임금 이상 구인정보만 게시됩니다. </span>
+            <button type="button" class="link-btn" data-consent-doc="post">자세히 보기</button>
+          </span>
+        </label>
         <button type="submit" class="btn btn-primary">공고 등록하고 공유 링크 만들기</button>
       </form>
     </div>
@@ -889,25 +1066,49 @@
       <div id="share-text-box" style="background:#f3f6fb;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:13px;word-break:break-all;user-select:text;">[경비대근24] 앱 설치 없이 10초 급구 대근 알림 신청 & 우리 동네 경비 단기 일자리 보기</div>
     </div>
     <div class="form-card" style="margin-bottom:12px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;flex-wrap:wrap;">
-        <h2 style="margin:0;font-size:17px;color:var(--navy);">🔔 알림 신청 인재풀 (<span id="pool-count">0</span>명)</h2>
-        <a id="csv-download" download="경비대근24_인재풀.csv" href="#" style="border:1px solid var(--navy);background:#fff;color:var(--navy);padding:5px 9px;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">엑셀(CSV) 저장</a>
+      <div class="manage-head">
+        <div style="flex:1 1 200px;min-width:0;">
+          <h2 style="margin:0;font-size:17px;color:var(--navy);">🏢 내가 올린 공고 · 지원자 관리</h2>
+          <p class="manage-sub">지원자 이름·연락처·생년·이수증 사진은 <strong>공고별 4자리 관리 비밀번호</strong>를 넣어야 열립니다. 비밀번호가 없으면 인원수만 보입니다.</p>
+        </div>
+      </div>
+      <div id="job-manage-list"></div>
+    </div>
+    <div class="form-card" style="margin-bottom:12px;">
+      <div class="manage-head">
+        <div style="flex:1 1 200px;min-width:0;">
+          <h2 style="margin:0;font-size:17px;color:var(--navy);">🔔 알림 신청 인재풀 (<span id="pool-count">0</span>명)</h2>
+          <p class="manage-sub">인증 전에는 <strong>비식별 요약</strong>(지역 · 출생연도 · 경력)만 표시됩니다. 실명·연락처·이수증 사진은 운영자 인증 후에만 열람됩니다.</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <a id="csv-download" download="경비대근24_인재풀.csv" href="#" style="display:none;border:1px solid var(--navy);background:#fff;color:var(--navy);padding:5px 9px;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">엑셀(CSV) 저장</a>
+          <button type="button" id="pool-unlock-btn" class="mini-btn primary">🔒 운영자 인증</button>
+        </div>
       </div>
       <div id="pool-list"></div>
     </div>
     <div class="form-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <h2 style="margin:0;font-size:17px;color:var(--navy);">📥 접수된 공고 지원자 내역</h2>
-        <button type="button" id="reset-btn" style="border:1px solid var(--border);background:#fff;padding:5px 9px;border-radius:6px;font-size:12px;cursor:pointer;">샘플 초기화</button>
+      <div class="manage-head">
+        <div style="flex:1 1 200px;min-width:0;">
+          <h2 style="margin:0;font-size:17px;color:var(--navy);">📥 공고에 묶이지 않은 지원 건</h2>
+          <p class="manage-sub">공고 연결 정보가 없는 옛 접수 건입니다. 운영자 인증으로만 열람됩니다.</p>
+        </div>
+        <button type="button" id="reset-btn" style="border:1px solid var(--border);background:#fff;padding:5px 9px;border-radius:6px;font-size:12px;cursor:pointer;">테스트 데이터 초기화</button>
       </div>
       <div id="apply-list"></div>
     </div>
   </section>
 
   <footer>
-    <strong>법적 운영 안내 (직업안정법 준수)</strong><br/>
-    • 본 서비스는 구인·구직 정보를 게시하는 <strong>직업정보제공사업</strong>(지방고용노동청 신고 대상) 구조로 운영되며, 운영자는 개별 면접·채용 알선·임금 협상에 개입하지 않습니다.<br/>
-    • 주민등록번호 등 민감 고유식별정보는 수집·저장하지 않으며, 시제품 입력값은 현재 브라우저에만 저장됩니다.
+    <strong>법적 운영 안내 (직업안정법 · 개인정보보호법 준수)</strong><br/>
+    • <strong>경비대근24는 구인·구직 정보 제공 플랫폼이며, 근로계약·임금 지급·근무 관리의 당사자가 아닙니다. 구직자 알선 수수료는 0원입니다.</strong><br/>
+    • 운영자는 개별 면접·채용 알선·임금 협상에 개입하지 않으며, 근로계약은 구인업체와 구직자 사이에 직접 성립합니다.<br/>
+    • 개인정보는 <strong>동의한 항목만</strong> 수집하고, 모집 마감 후 <strong>30일 이내 파기</strong>(공고 삭제 시 즉시 파기)합니다. 주민등록번호는 수집하지 않습니다.<br/>
+    • 최저임금 미달 구인정보는 게시하지 않습니다(직업안정법 제25조·시행령 제28조).
+    <div class="foot-links">
+      <button type="button" class="link-btn" id="open-notice-btn">📄 운영 고지 · 이용약관 · 개인정보 처리방침</button>
+      <a class="link-btn" href="tel:010-8557-9145" style="text-decoration:underline;">운영자 연락처</a>
+    </div>
   </footer>
 </div>
 
@@ -970,11 +1171,12 @@
           <select id="a-ret-d" class="dy-sel"></select>
         </div>
       </div>
-      <div id="a-valid-box" class="valid-box ok">🟢 배치신고 가능 (3년 내 유효)</div>
+      <div id="a-valid-box" class="valid-box ok">🟢 신임교육 요건 충족 (현재 재직중)</div>
       <div class="field">
         <label>신임교육 이수증 사진 첨부 (선택 · 우선 매칭)</label>
         <input id="a-cert-file" type="file" accept="image/*" style="padding:8px;font-size:13.5px;" />
         <div class="hint">첨부 시 <strong>[✔ 이수증 확인]</strong> 배지가 붙어 담당자가 바로 신뢰합니다.</div>
+        <div class="priv-warn">⚠️ 사진에 <strong>주민등록번호 뒷자리가 보이면 반드시 가리고</strong> 올려주세요. 뒷자리가 보이면 이 공고 업체에 그대로 전달됩니다.</div>
         <img id="a-cert-preview" class="cert-thumb" style="display:none;" alt="이수증 미리보기" />
         <div id="a-scan-bar" class="scan-bar">
           <button type="button" class="scan-btn active" id="a-scan-toggle">✨ 자동 스캔 보정 ON</button>
@@ -986,6 +1188,7 @@
         <label>종이 이력서 사진 첨부 (선택)</label>
         <input id="a-res-cert-file" type="file" accept="image/*" style="padding:8px;font-size:13.5px;" />
         <div class="hint">사진이 없어도 위 선택만으로 <strong>모바일 이력서 카드</strong>가 자동 생성됩니다.</div>
+        <div class="priv-warn">⚠️ 이력서 사진에도 <strong>주민등록번호 뒷자리·상세 주소는 가리고</strong> 올려주세요.</div>
         <img id="a-res-cert-preview" class="cert-thumb" style="display:none;" alt="이력서 미리보기" />
         <div id="a-res-scan-bar" class="scan-bar">
           <button type="button" class="scan-btn active" id="a-res-scan-toggle">✨ 자동 스캔 보정 ON</button>
@@ -996,6 +1199,14 @@
       <label class="consent-box">
         <input type="checkbox" id="a-no-disq" required />
         <span><strong>[필수]</strong> 경비업법 제10조 결격사유 및 성범죄 경력이 없으며, 현장 배치 시 경력조회 동의서 작성에 동의합니다.</span>
+      </label>
+      <label class="consent-box detail-btn">
+        <input type="checkbox" id="a-consent" required />
+        <span>
+          <strong>[필수] 개인정보 수집·이용 및 구인업체 제공 동의</strong><br/>
+          <span style="font-size:12.5px;color:var(--muted);">성함·폰번호·거주지·경력·이수증 사진을 <strong>이 공고 업체에만</strong> 전달합니다. 마감 후 30일 이내 파기. </span>
+          <button type="button" class="link-btn" data-consent-doc="apply">자세히 보기</button>
+        </span>
       </label>
       <button type="submit" class="btn btn-primary">지원 완료 & 담당자 연락처 보기</button>
       <button type="button" class="btn btn-outline" id="close-modal">닫기</button>
@@ -1014,6 +1225,41 @@
 
 <div class="toast" id="toast"></div>
 
+<!-- 관리 비밀번호(PIN) 입력 -->
+<div class="modal-bg" id="pin-modal">
+  <div class="modal" style="max-width:400px;">
+    <h2 id="pin-title" style="font-size:18px;">🔒 관리 비밀번호</h2>
+    <p id="pin-sub" style="margin:0 0 10px;font-size:13px;color:var(--muted);"></p>
+    <input id="pin-input" class="pin-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" />
+    <div id="pin-error" class="warn-box" style="display:none;"></div>
+    <p id="pin-hint" style="margin:10px 0 0;font-size:12px;color:var(--muted);"></p>
+    <button type="button" class="btn btn-primary" id="pin-ok" style="margin-top:12px;">확인</button>
+    <button type="button" class="btn btn-outline" id="pin-cancel">취소</button>
+  </div>
+</div>
+
+<!-- 2단계 확인(마감·삭제) -->
+<div class="modal-bg" id="confirm-modal">
+  <div class="modal" style="max-width:400px;">
+    <h2 id="cf-title" style="font-size:18px;"></h2>
+    <p id="cf-body" style="margin:0 0 12px;font-size:13.5px;color:var(--text);line-height:1.55;word-break:keep-all;"></p>
+    <button type="button" class="btn" id="cf-ok" style="margin-bottom:6px;"></button>
+    <button type="button" class="btn btn-outline" id="cf-cancel">취소</button>
+  </div>
+</div>
+
+<!-- 개인정보 동의 · 운영 고지 문서 -->
+<div class="modal-bg" id="doc-modal">
+  <div class="modal" style="max-width:520px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+      <h2 id="doc-title" style="margin:0;font-size:17px;">개인정보 수집·이용 동의 안내</h2>
+      <button type="button" id="doc-close" style="border:0;background:#f1f5f9;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer;flex:0 0 auto;">닫기</button>
+    </div>
+    <div id="doc-body" class="doc-body"></div>
+    <button type="button" class="btn btn-primary" id="doc-close2" style="margin-top:12px;">확인</button>
+  </div>
+</div>
+
 <!-- 앱 설치 방법 안내 모달 -->
 <div class="modal-bg" id="install-guide-modal">
   <div class="modal">
@@ -1030,9 +1276,24 @@
 <script>
 (function () {
   const STORE_KEY = "gyeongbi_sub_v4";
+
+  /* 샘플(안내용) 공고의 관리 PIN 0000 / 운영자(마스터) PIN — 값이 아니라 SHA-256 해시만 둔다. */
+  const SAMPLE_PIN_SALT = "sample-salt";
+  const SAMPLE_PIN_HASH = "dc485494848382a0fc32195eb140e1145f8c1263ea46654d6f7bdc5e6c68a78f";
+  const MASTER_PIN_SALT = "gyeongbi24-master";
+  const MASTER_PIN_HASH = "80a8ee7783a7b35a6357a600a758f392173f3043dee99e2cccb8b0e53adf0964";
+  const RETAIN_DAYS = 30;
+  const MIN_WAGE = [
+    { from: "2026-01-01", hourly: 10320, label: "2026년" },
+    { from: "2027-01-01", hourly: 10700, label: "2027년" }
+  ];
+
   const defaultJobs = [
     {
       id: "j1",
+      sample: true,
+      pinSalt: SAMPLE_PIN_SALT,
+      pinHash: SAMPLE_PIN_HASH,
       urgent: true,
       company: "(주)OO종합관리",
       site: "OO동 OO아파트 정문초소",
@@ -1046,6 +1307,9 @@
     },
     {
       id: "j2",
+      sample: true,
+      pinSalt: SAMPLE_PIN_SALT,
+      pinHash: SAMPLE_PIN_HASH,
       urgent: true,
       company: "삼성건물관리(주)",
       site: "서초잠원 OO오피스텔 야간전담",
@@ -1057,6 +1321,9 @@
     },
     {
       id: "j3",
+      sample: true,
+      pinSalt: SAMPLE_PIN_SALT,
+      pinHash: SAMPLE_PIN_HASH,
       urgent: false,
       company: "대양시설관리",
       site: "광교 OO지식산업센터 주간대근",
@@ -1068,21 +1335,55 @@
     }
   ];
 
+  function emptyTomb() { return { jobs: [], applies: [], pool: [] }; }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed.pool)) parsed.pool = [];
+        if (!Array.isArray(parsed.jobs)) parsed.jobs = defaultJobs.map(function (j) { return Object.assign({}, j); });
         if (!Array.isArray(parsed.companies)) parsed.companies = [];
-        return parsed;
+        parsed.tombstones = (parsed.tombstones && typeof parsed.tombstones === "object") ? parsed.tombstones : emptyTomb();
+        ["jobs", "applies", "pool"].forEach(function (k) {
+          if (!Array.isArray(parsed.tombstones[k])) parsed.tombstones[k] = [];
+        });
+        // 다른 사람의 지원·인재풀 개인정보는 이 기기에 저장하지 않는다.
+        // (이 기기에서 직접 넣은 건만 복원 — 나머지는 서버에서 다시 받아 메모리에만 둔다)
+        const mine = (parsed.mine && typeof parsed.mine === "object") ? parsed.mine : {};
+        function onlyMine(k) { return Array.isArray(mine[k]) ? mine[k].filter(Boolean) : []; }
+        return {
+          jobs: parsed.jobs,
+          companies: parsed.companies,
+          tombstones: parsed.tombstones,
+          applies: onlyMine("applies"),
+          pool: onlyMine("pool")
+        };
       }
     } catch (e) {}
-    return { jobs: defaultJobs, applies: [], pool: [], companies: [] };
+    return {
+      jobs: defaultJobs.map(function (j) { return Object.assign({}, j); }),
+      applies: [], pool: [], companies: [], tombstones: emptyTomb()
+    };
   }
 
   function saveState(st) {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
+    try {
+      function mineOnly(list) {
+        return (list || []).filter(function (r) { return r && r.mine; }).slice(0, 50).map(function (r) {
+          const c = Object.assign({}, r);
+          delete c.certImg; delete c.resImg; delete c.cert; delete c.res;
+          return c;
+        });
+      }
+      const slim = {
+        jobs: (st.jobs || []).slice(0, CLOUD.max.jobs),
+        companies: st.companies || [],
+        tombstones: st.tombstones || emptyTomb(),
+        mine: { applies: mineOnly(st.applies), pool: mineOnly(st.pool) }
+      };
+      localStorage.setItem(STORE_KEY, JSON.stringify(slim));
+    } catch (e) {}
   }
 
   /* ─────────────────────────────────────────────────────────────────
@@ -1097,7 +1398,7 @@
     url: "https://cuddly-polecat-112111.upstash.io",
     token: "gQAAAAAAAbXvAAIgcDIzMGIyZjNmMDY2M2M0YjFkYjI0MTc5ZjIwYTAxM2NjZQ",
     prefix: "gyeongbi24:",
-    pollMs: 20000,
+    pollMs: 30000,
     max: { jobs: 300, applies: 800, pool: 800 }
   };
 
@@ -1134,6 +1435,105 @@
   function txt(v, n) { return String(v == null ? "" : v).slice(0, n || 120); }
   function num(v) { const n = Number(v); return isFinite(n) ? n : 0; }
 
+  /* ── 비밀번호(PIN) 해시 ─────────────────────────────────────────────
+     평문 PIN은 어디에도 저장하지 않고 솔트+SHA-256 해시만 보관한다. */
+  function sha256Fallback(str) {
+    function ror(x, n) { return (x >>> n) | (x << (32 - n)); }
+    const K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    let H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    const bytes = new TextEncoder().encode(str);
+    const bitLen = bytes.length * 8;
+    const withPad = new Uint8Array((((bytes.length + 9 + 63) / 64) | 0) * 64);
+    withPad.set(bytes);
+    withPad[bytes.length] = 0x80;
+    const dv = new DataView(withPad.buffer);
+    dv.setUint32(withPad.length - 4, bitLen >>> 0, false);
+    dv.setUint32(withPad.length - 8, Math.floor(bitLen / 4294967296), false);
+    const w = new Uint32Array(64);
+    for (let off = 0; off < withPad.length; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = ror(w[i - 15], 7) ^ ror(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        const s1 = ror(w[i - 2], 17) ^ ror(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const S1 = ror(e, 6) ^ ror(e, 11) ^ ror(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+        const S0 = ror(a, 2) ^ ror(a, 13) ^ ror(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H = [(H[0] + a) >>> 0, (H[1] + b) >>> 0, (H[2] + c) >>> 0, (H[3] + d) >>> 0,
+           (H[4] + e) >>> 0, (H[5] + f) >>> 0, (H[6] + g) >>> 0, (H[7] + h) >>> 0];
+    }
+    return H.map(function (x) { return ("00000000" + x.toString(16)).slice(-8); }).join("");
+  }
+
+  async function sha256Hex(str) {
+    const s = String(str);
+    try {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+        return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+      }
+    } catch (e) {}
+    return sha256Fallback(s);
+  }
+
+  function hashPin(pin, salt) { return sha256Hex(String(salt || "") + ":" + String(pin)); }
+
+  function randomSalt() {
+    const a = new Uint8Array(8);
+    try {
+      if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(a);
+      else throw new Error("no_rng");
+    } catch (e) {
+      for (let i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256);
+    }
+    return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
+
+  async function isMasterPin(pin) { return (await hashPin(pin, MASTER_PIN_SALT)) === MASTER_PIN_HASH; }
+  async function verifyJobPin(job, pin) {
+    if (!job) return false;
+    if (await isMasterPin(pin)) return true;
+    if (!job.pinHash) return false;
+    return (await hashPin(pin, job.pinSalt)) === job.pinHash;
+  }
+
+  /* ── 지운 기록 장부(묶음) ── */
+  function tombFor(kind) {
+    if (!state.tombstones || typeof state.tombstones !== "object") state.tombstones = emptyTomb();
+    if (!Array.isArray(state.tombstones[kind])) state.tombstones[kind] = [];
+    return state.tombstones[kind];
+  }
+  function addTomb(kind, id) {
+    if (!id) return;
+    const t = tombFor(kind);
+    if (t.indexOf(id) < 0) t.unshift(id);
+    if (t.length > 400) t.length = 400;
+  }
+  function isTomb(kind, id) { return tombFor(kind).indexOf(id) >= 0; }
+  function stripTomb(kind, list) {
+    const src = list || [];
+    const out = src.filter(function (r) { return r && r.id && !isTomb(kind, r.id); });
+    return { list: out, dropped: src.length - out.length };
+  }
+
   function makeId(kind, r) {
     const seed = [kind, r.name || r.company || "", r.phone || "", r.time || r.schedule || "", r.site || ""].join("|");
     let h = 0;
@@ -1155,6 +1555,11 @@
       role: txt(j.role, 20),
       phone: txt(j.phone, 20),
       req: txt(j.req, 200),
+      pinSalt: txt(j.pinSalt, 40),
+      pinHash: txt(j.pinHash, 64),
+      sample: j.sample ? 1 : 0,
+      closed: j.closed ? 1 : 0,
+      closedTs: num(j.closedTs),
       ts: num(j.ts) || Date.now()
     };
   }
@@ -1170,9 +1575,10 @@
       edu: txt(r.edu, 120),
       isActiveGuard: !!r.isActiveGuard,
       time: txt(r.time, 30),
+      ack: r.ack ? 1 : 0,
       ts: num(r.ts) || Date.now()
     };
-    if (kind === "applies") out.site = txt(r.site, 80);
+    if (kind === "applies") { out.site = txt(r.site, 80); out.jobId = txt(r.jobId, 40); }
     if (kind === "pool") {
       out.regions = Array.isArray(r.regions) ? r.regions.slice(0, 12).map(function (x) { return txt(x, 20); }) : [];
       out.shift = txt(r.shift, 30);
@@ -1203,13 +1609,20 @@
     (localArr || []).forEach(function (r) {
       if (!r) return;
       const id = r.id || makeId(kind, r);
+      if (isTomb(kind, id)) return;
       if (seen[id]) return;
       seen[id] = 1;
       const c = cloudMap[id];
       let merged;
       if (c) {
         merged = Object.assign({}, c, { id: id });
-        if (num(r.ts) > num(c.ts)) merged.ts = num(r.ts);
+        if (num(r.ts) > num(c.ts)) {
+          // 로컬이 더 최신이면 로컬 값으로 덮어쓴다 (모집 마감/마감 취소 등)
+          merged = Object.assign(merged, kind === "jobs" ? lightJob(r) : lightApplicant(kind, r));
+          if (r.sample) merged.sample = 1;
+          if (r.closed) merged.closed = 1;
+          missingOnServer++;
+        }
       } else {
         missingOnServer++;
         merged = Object.assign({}, lightRecord(kind, r), { id: id });
@@ -1218,6 +1631,7 @@
       if (r.resImg) merged.resImg = r.resImg;
       if (r.certImg || r.cert) merged.cert = 1;
       if (r.resImg || r.res) merged.res = 1;
+      if (r.mine) merged.mine = 1;
       out.push(merged);
     });
     (cloudArr || []).forEach(function (r) {
@@ -1229,7 +1643,23 @@
     return { list: out, missingOnServer: missingOnServer };
   }
 
-  function listSig(list) { return list.map(function (r) { return r.id + "." + num(r.ts) + (r.cert ? "c" : "") + (r.res ? "r" : ""); }).join(","); }
+  function listSig(list) {
+    return (list || []).map(function (r) {
+      return r.id + "." + num(r.ts) + (r.cert ? "c" : "") + (r.res ? "r" : "") + (r.closed ? "x" : "") + (r.mine ? "m" : "");
+    }).join(",");
+  }
+
+  async function delImages(ids) {
+    for (let i = 0; i < ids.length; i++) {
+      const id = ids[i];
+      if (!id || imgCache["del:" + id]) continue;
+      imgCache["del:" + id] = 1;
+      delete imgCache[id + ":cert"];
+      delete imgCache[id + ":res"];
+      try { await redisCall(["DEL", imgKey(id, "cert")]); } catch (e) {}
+      try { await redisCall(["DEL", imgKey(id, "res")]); } catch (e) {}
+    }
+  }
 
   async function cloudSync(opts) {
     if (cloudBusy) { cloudDirty = true; return false; }
@@ -1239,8 +1669,8 @@
     try {
       const raw = await redisCall(["MGET", cloudKey("jobs"), cloudKey("applies"), cloudKey("pool")]);
       let cloudJobs = parseList(raw && raw[0]);
-      const cloudApplies = parseList(raw && raw[1]) || [];
-      const cloudPool = parseList(raw && raw[2]) || [];
+      let cloudApplies = parseList(raw && raw[1]) || [];
+      let cloudPool = parseList(raw && raw[2]) || [];
 
       const cmds = [];
       if (!cloudJobs) {
@@ -1249,9 +1679,31 @@
         cmds.push(["SET", cloudKey("jobs"), JSON.stringify(cloudJobs)]);
       }
 
+      // 지운 기록은 서버에 남아 있어도 되살아나지 않게 먼저 걸러낸다.
+      const stj = stripTomb("jobs", cloudJobs);
+      const sta = stripTomb("applies", cloudApplies);
+      const stp = stripTomb("pool", cloudPool);
+      cloudJobs = stj.list; cloudApplies = sta.list; cloudPool = stp.list;
+      if (stj.dropped) cmds.push(["SET", cloudKey("jobs"), JSON.stringify(cloudJobs.slice(0, CLOUD.max.jobs).map(lightJob))]);
+      if (sta.dropped) cmds.push(["SET", cloudKey("applies"), JSON.stringify(cloudApplies.slice(0, CLOUD.max.applies).map(function (r) { return lightApplicant("applies", r); }))]);
+      if (stp.dropped) cmds.push(["SET", cloudKey("pool"), JSON.stringify(cloudPool.slice(0, CLOUD.max.pool).map(function (r) { return lightApplicant("pool", r); }))]);
+      if (sta.dropped || stp.dropped) await delImages(tombFor("applies").concat(tombFor("pool")));
+
       const mj = mergeById("jobs", state.jobs, cloudJobs);
       const ma = mergeById("applies", state.applies, cloudApplies);
       const mp = mergeById("pool", state.pool, cloudPool);
+
+      // 옛 버전이 서버에 넣은 샘플 공고(j1~j3)에는 관리 PIN이 없다. 기본값을 채워 서버도 고친다.
+      let fixedSamples = 0;
+      mj.list.forEach(function (j) {
+        if (!j.pinHash && /^j[123]$/.test(String(j.id))) {
+          j.sample = 1;
+          j.pinSalt = SAMPLE_PIN_SALT;
+          j.pinHash = SAMPLE_PIN_HASH;
+          fixedSamples++;
+        }
+      });
+      if (fixedSamples) cmds.push(["SET", cloudKey("jobs"), JSON.stringify(mj.list.slice(0, CLOUD.max.jobs).map(lightJob))]);
 
       if (mj.missingOnServer) cmds.push(["SET", cloudKey("jobs"), JSON.stringify(mj.list.slice(0, CLOUD.max.jobs).map(lightJob))]);
       if (ma.missingOnServer) cmds.push(["SET", cloudKey("applies"), JSON.stringify(ma.list.slice(0, CLOUD.max.applies).map(function (r) { return lightApplicant("applies", r); }))]);
@@ -1277,6 +1729,8 @@
       state.jobs = mj.list.slice(0, CLOUD.max.jobs);
       state.applies = ma.list.slice(0, CLOUD.max.applies);
       state.pool = mp.list.slice(0, CLOUD.max.pool);
+
+      purgeExpiredSilently();
       saveState(state);
 
       const sig = listSig(state.jobs) + "|" + listSig(state.applies) + "|" + listSig(state.pool);
@@ -1285,8 +1739,7 @@
       setCloudStatus("online", "🟢 실시간 공용 서버 연결됨 · 모든 기기와 공유 중");
       if (!silent || changed) {
         renderJobs();
-        renderApplies();
-        renderPool();
+        renderManage();
         cloudSig = sig;
       }
       return true;
@@ -1320,6 +1773,254 @@
     window.addEventListener("focus", function () { cloudSync({ silent: true }); });
   }
 
+  /* ══════════════════════════════════════════════════════════════
+     개인정보 보호 · 마감/삭제 · 잠금
+     ══════════════════════════════════════════════════════════════ */
+  const unlockedJobs = {};
+  let masterUnlocked = false;
+
+  function fmtBirth(birth) {
+    const m = String(birth || "").match(/(19|20)(\d{2})/);
+    return m ? m[2] + "년생" : "연령 미상";
+  }
+  function areaShort(area) {
+    return String(area || "지역 미상").split(" ").slice(0, 2).join(" ");
+  }
+
+  function purgeExpiredSilently() {
+    const now = Date.now();
+    const deadJobs = {};
+    state.jobs = (state.jobs || []).filter(function (j) {
+      const exp = j && j.closed && num(j.closedTs) && (now - num(j.closedTs) > RETAIN_DAYS * 86400000);
+      if (exp) { addTomb("jobs", j.id); deadJobs[j.id] = 1; }
+      return !exp;
+    });
+    const deadIds = [];
+    state.applies = (state.applies || []).filter(function (a) {
+      if (a && a.jobId && deadJobs[a.jobId]) { addTomb("applies", a.id); deadIds.push(a.id); return false; }
+      return true;
+    });
+    if (deadIds.length) delImages(deadIds);
+    if (deadIds.length || Object.keys(deadJobs).length) cloudDirty = true;
+  }
+
+  async function deleteJobDeep(job) {
+    const bound = (state.applies || []).filter(function (a) { return a.jobId === job.id; });
+    addTomb("jobs", job.id);
+    bound.forEach(function (a) { addTomb("applies", a.id); });
+    state.jobs = (state.jobs || []).filter(function (j) { return j.id !== job.id; });
+    state.applies = (state.applies || []).filter(function (a) { return a.jobId !== job.id; });
+    delete unlockedJobs[job.id];
+    saveState(state);
+    renderJobs();
+    renderManage();
+    await delImages(bound.map(function (a) { return a.id; }));
+    await cloudSync({ silent: true });
+  }
+
+  async function toggleCloseJob(job) {
+    const willClose = !job.closed;
+    job.closed = willClose ? 1 : 0;
+    job.closedTs = willClose ? Date.now() : 0;
+    job.ts = Math.max(num(job.ts), Date.now());
+    saveState(state);
+    renderJobs();
+    renderManage();
+    await cloudSync({ silent: true });
+    showToast(willClose ? "모집을 마감했습니다. 새 지원을 받지 않습니다." : "마감을 취소했습니다.");
+  }
+
+  /* ── 4자리 PIN 입력 모달 ── */
+  let pinCtx = null;
+  function askPin(opts) {
+    pinCtx = opts || {};
+    pinCtx.retry = 0;
+    document.getElementById("pin-title").textContent = opts.title || "🔒 관리 비밀번호";
+    document.getElementById("pin-sub").textContent = opts.sub || "";
+    document.getElementById("pin-hint").textContent = opts.hint || "";
+    const err = document.getElementById("pin-error");
+    err.style.display = "none";
+    err.textContent = "";
+    const inp = document.getElementById("pin-input");
+    inp.value = "";
+    document.getElementById("pin-modal").classList.add("open");
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+  }
+  function closePin() {
+    document.getElementById("pin-modal").classList.remove("open");
+    pinCtx = null;
+  }
+  async function submitPin() {
+    const inp = document.getElementById("pin-input");
+    const err = document.getElementById("pin-error");
+    const pin = String(inp.value || "").replace(/[^0-9]/g, "");
+    if (pin.length !== 4) {
+      err.textContent = "숫자 4자리를 입력해 주세요.";
+      err.style.display = "block";
+      return;
+    }
+    if (!pinCtx) { closePin(); return; }
+    const res = await pinCtx.verify(pin);
+    if (res && res.ok) {
+      const cb = pinCtx.onOk;
+      closePin();
+      if (cb) cb();
+      return;
+    }
+    pinCtx.retry = (pinCtx.retry || 0) + 1;
+    err.textContent = (res && res.message) || "비밀번호가 맞지 않습니다.";
+    err.style.display = "block";
+    inp.value = "";
+    try { inp.focus(); } catch (e) {}
+    if (pinCtx.retry >= 5) {
+      closePin();
+      showToast("비밀번호를 5회 틀렸습니다. 잠시 후 다시 시도해 주세요.");
+    }
+  }
+
+  function unlockJob(job, after) {
+    askPin({
+      title: "🔒 공고 관리 비밀번호",
+      sub: job.site + " · 지원자 개인정보 열람",
+      hint: job.sample ? "샘플 공고의 관리 PIN은 0000 입니다." : "공고 등록 때 정한 4자리를 넣어 주세요. (운영자 PIN도 됩니다)",
+      verify: async function (pin) {
+        const ok = await verifyJobPin(job, pin);
+        return { ok: ok, message: "비밀번호가 맞지 않습니다. (공고 등록 때 정한 4자리)" };
+      },
+      onOk: function () {
+        unlockedJobs[job.id] = Date.now();
+        renderManage();
+        if (after) after();
+      }
+    });
+  }
+
+  function unlockMaster(after) {
+    askPin({
+      title: "🔒 운영자 인증",
+      sub: "인재풀 실명·연락처 및 미분류 지원 건 열람",
+      hint: "운영자(마스터) PIN 4자리",
+      verify: async function (pin) {
+        const ok = await isMasterPin(pin);
+        return { ok: ok, message: "운영자 PIN이 맞지 않습니다." };
+      },
+      onOk: function () {
+        masterUnlocked = true;
+        renderManage();
+        if (after) after();
+      }
+    });
+  }
+
+  /* ── 2단계 확인 모달 ── */
+  let cfCtx = null;
+  function askConfirm(opts) {
+    cfCtx = opts || {};
+    document.getElementById("cf-title").textContent = opts.title || "확인";
+    document.getElementById("cf-body").textContent = opts.body || "";
+    const ok = document.getElementById("cf-ok");
+    ok.textContent = opts.okText || "확인";
+    ok.className = "btn " + (opts.danger ? "btn-danger" : "btn-primary");
+    ok.style.background = opts.danger ? "#dc2626" : "";
+    ok.style.borderColor = opts.danger ? "#dc2626" : "";
+    document.getElementById("confirm-modal").classList.add("open");
+  }
+  function closeConfirm() {
+    document.getElementById("confirm-modal").classList.remove("open");
+    cfCtx = null;
+  }
+
+  /* ── 동의 · 운영 고지 문서 ── */
+  function docApply() {
+    return "<p class='muted'>근거: 개인정보 보호법 제15조(수집·이용 동의), 제17조(제3자 제공), 제21조(파기), 제22조(동의 방법), 제24조의2(주민등록번호 처리 제한)</p>" +
+      "<h3>1. 수집·이용하는 개인정보</h3>" +
+      "<table><tr><th>구분</th><th>항목</th></tr>" +
+      "<tr><td>필수</td><td>성명, 출생연도, 휴대폰 번호, 거주지(시·도 / 시·군·구), 경비 경력, 신임교육 이수일, 결격사유 없음 확인</td></tr>" +
+      "<tr><td>선택</td><td>신임교육 이수증 사진, 종이 이력서 사진</td></tr></table>" +
+      "<p>주민등록번호는 수집하지 않습니다. 사진에 뒷자리가 보이면 가리고(마스킹) 올려 주세요.</p>" +
+      "<h3>2. 이용 목적</h3><p>지원 접수·확인, 해당 공고 담당자에게 전달, 채용 관련 연락</p>" +
+      "<h3>3. 제3자 제공</h3>" +
+      "<table><tr><th>제공받는 자</th><td>내가 지원한 공고를 올린 업체(경비업체 / 자치관리 아파트 관리사무소)</td></tr>" +
+      "<tr><th>제공 항목</th><td>위 수집 항목 전체(이수증·이력서 사진 포함)</td></tr>" +
+      "<tr><th>제공 목적</th><td>채용 검토, 면접·근무 안내 연락</td></tr>" +
+      "<tr><th>보유·이용 기간</th><td>모집 마감 후 30일 이내 파기 (업체가 공고를 삭제하면 지체 없이 파기)</td></tr></table>" +
+      "<h3>4. 보유·파기</h3><ul>" +
+      "<li>마감 후 30일이 지나면 자동 파기, 공고 삭제 시 지원자 정보·사진을 즉시 파기합니다.</li>" +
+      "<li>파기 방법: 저장된 기록·사진 삭제(복구 불가)</li>" +
+      "<li>보관 위치: Upstash Redis(일본 도쿄 리전) — 개인정보 국외 이전(법 제28조의8) 고지</li></ul>" +
+      "<h3>5. 동의를 거부할 권리</h3><p>동의를 거부할 수 있으며, 필수 항목에 동의하지 않으면 지원할 수 없습니다.</p>" +
+      "<h3>6. 정보주체의 권리</h3><p>언제든지 열람·정정·삭제·처리정지를 요구할 수 있습니다. 운영자(010-8557-9145)에게 연락하면 지체 없이 처리합니다.</p>";
+  }
+  function docPool() {
+    return "<p class='muted'>근거: 개인정보 보호법 제15조(수집·이용 동의), 제17조(제3자 제공), 제21조(파기), 제22조(동의 방법)</p>" +
+      "<h3>1. 수집·이용하는 개인정보</h3>" +
+      "<table><tr><th>구분</th><th>항목</th></tr>" +
+      "<tr><td>필수</td><td>성명, 출생연도, 휴대폰 번호, 거주지, 경비 경력, 희망 근무지역, 가능 근무형태, 신임교육 이수일</td></tr>" +
+      "<tr><td>선택</td><td>신임교육 이수증 사진, 이력서 사진</td></tr></table>" +
+      "<h3>2. 이용 목적</h3><p>희망 지역에 긴급 대근 공고가 생길 때 문자·카톡 링크 발송, 구인업체-구직자 매칭</p>" +
+      "<h3>3. 제3자 제공</h3>" +
+      "<table><tr><th>제공받는 자</th><td>매칭된 공고의 구인업체(경비업체 / 자치관리 아파트)</td></tr>" +
+      "<tr><th>제공 항목</th><td>이름, 출생연도, 연락처, 거주지, 경력, 이수증·이력서 사진</td></tr>" +
+      "<tr><th>제공 목적</th><td>대근 채용 검토 및 연락</td></tr>" +
+      "<tr><th>보유·이용 기간</th><td>매칭 종료 후 파기, 삭제·수신거부 요청 시 지체 없이 파기</td></tr></table>" +
+      "<h3>4. 보유·파기·안전성</h3><ul>" +
+      "<li>인재풀 실명·연락처는 <strong>운영자만</strong> 열람하며, 일반 화면에는 비식별 요약만 표시됩니다.</li>" +
+      "<li>보관 위치: Upstash Redis(일본 도쿄 리전) — 개인정보 국외 이전(법 제28조의8) 고지</li>" +
+      "<li>주민등록번호는 수집하지 않습니다.</li></ul>" +
+      "<h3>5. 동의 거부권</h3><p>동의를 거부할 수 있으며, 거부 시 급구 알림 신청이 제한됩니다. 언제든지 삭제를 요청할 수 있습니다.</p>";
+  }
+  function docPost() {
+    return "<p class='muted'>근거: 직업안정법 제23조·제25조, 시행령 제28조, 개인정보 보호법 제15조·제17조, 최저임금법 제10조</p>" +
+      "<h3>1. 담당자 정보 공개</h3><p>담당자 성함·직책·연락처는 구직자에게 공개됩니다(직업안정법 시행령 제28조 제2호: 구인자 전화번호 기재).</p>" +
+      "<h3>2. 게시 기준</h3><ul>" +
+      "<li><strong>최저임금 미달 구인정보는 게시할 수 없습니다.</strong> (직업안정법 제25조, 시행령 제28조 제6호)</li>" +
+      "<li>실제와 다른 임금·근무조건·현장을 적은 거짓 구인광고는 금지됩니다(법 제34조).</li>" +
+      "<li>2026년 최저임금 시급 10,320원 / 2027년 10,700원 (고용노동부 고시).</li></ul>" +
+      "<h3>3. 경비업법 안내</h3><ul>" +
+      "<li>경비업체는 신임교육(24시간) 이수자를 배치해야 하며, 이수 후 3년이 지났고 최근 3년 내 경비 근무 경력이 없으면 재이수가 필요합니다.</li>" +
+      "<li>시설경비업무를 20일 이상 배치하면 배치신고 의무가 있습니다(경비업법 제18조). 단기 대근(20일 미만)은 해당되지 않습니다.</li>" +
+      "<li>자치관리 아파트가 경비원을 직접 고용하는 경우에는 경비업법 적용 대상이 아닙니다(경찰청 안내). 관리규약에 따라 교육 이수를 요구할 수 있습니다.</li></ul>" +
+      "<h3>4. 공고 관리 비밀번호</h3><p>공고를 올릴 때 정한 4자리는 해시로만 저장되며, 이 비밀번호를 아는 사람만 지원자 개인정보를 열 수 있습니다. 분실하면 되찾을 수 없으니 따로 적어 두세요.</p>";
+  }
+  function docNotice() {
+    return "<p class='muted'>최종 고지일: 2026-12-17 · 운용: 경비대근24(김대준) · 문의 010-8557-9145</p>" +
+      "<h3>1. 서비스 성격</h3>" +
+      "<p><strong>경비대근24는 구인·구직 정보를 게시하는 직업정보제공 플랫폼이며, 근로계약·임금 지급·근무 관리의 당사자가 아닙니다. 구직자 알선 수수료는 0원입니다.</strong> 경비업체·구직자 모두 무료로 이용하며, 근로계약은 구인업체와 구직자 사이에 직접 성립합니다.</p>" +
+      "<p>운영자는 개별 면접·채용 알선·임금 협상에 개입하지 않으며, 구직자 이력서 발송 대행·취업추천서 발부를 하지 않습니다(직업안정법 시행령 제28조 제4호).</p>" +
+      "<h3>2. 신고 현황</h3>" +
+      "<p>직업정보제공사업은 직업안정법 제23조에 따라 <strong>고용노동부장관(관할 지방고용노동청)에 신고</strong>해야 합니다. 신고번호는 신고 완료 후 이 화면에 표시됩니다(시행령 제28조 제5호).</p>" +
+      "<p class='muted'>※ 현재는 공개 시범(테스트) 단계로, 실제 개인정보 대신 테스트 값을 입력해 주세요.</p>" +
+      "<h3>3. 게시 기준</h3><ul>" +
+      "<li>최저임금 미달 구인정보는 게시하지 않습니다(직업안정법 제25조, 시행령 제28조 제6호).</li>" +
+      "<li>체불사업주 명단 공개 대상자를 확인하면 구직자에게 알립니다(법 제25조 제1호).</li>" +
+      "<li>거짓·과장 구인광고는 삭제됩니다(법 제34조, 제34조의3).</li></ul>" +
+      "<h3>4. 개인정보 처리방침(요약)</h3>" +
+      "<table><tr><th>수집 항목</th><td>구직자: 성명·출생연도·연락처·거주지·경력·이수일·(선택)이수증·이력서 사진<br/>구인자: 업체명·사업자번호·허가번호·담당자명·연락처</td></tr>" +
+      "<tr><th>이용 목적</th><td>구인·구직 정보 게시, 지원 접수·전달, 급구 알림, 매칭</td></tr>" +
+      "<tr><th>보유·파기</th><td>지원 정보: 모집 마감 후 30일 이내 자동 파기 / 공고 삭제 시 즉시 파기<br/>인재풀: 삭제·수신거부 요청 시까지</td></tr>" +
+      "<tr><th>제3자 제공</th><td>지원·매칭된 해당 구인업체에만 제공(동의 받은 항목)</td></tr>" +
+      "<tr><th>국외 이전</th><td>보관: Upstash Redis(일본 도쿄 리전) · 이전 항목: 위 수집 항목 · 목적: 저장·동기화</td></tr>" +
+      "<tr><th>주민등록번호</th><td>수집하지 않음(법 제24조의2)</td></tr></table>" +
+      "<h3>5. 정보주체의 권리</h3><p>열람·정정·삭제·처리정지 요구 → 운영자에게 연락(010-8557-9145), 지체 없이 처리합니다.</p>" +
+      "<h3>6. 기술적 한계 (정직한 고지)</h3>" +
+      "<p>현재는 <strong>시범 운영 단계</strong>로, 화면 잠금·동의·즉시 파기는 적용되었지만 데이터베이스 접근 권한을 서버에서 통제하는 단계는 아닙니다. 실제 개인정보를 대량으로 받기 전에 서버(프록시) 인증을 붙일 예정이며, 그 전까지는 테스트 값 사용을 권합니다.</p>" +
+      "<h3>7. 최저임금 고시</h3><p>2026년 시급 10,320원 · 2027년 시급 10,700원 (고용노동부 고시 제2025-47호·제2026-60호)</p>";
+  }
+  const DOC_BUILDERS = { apply: docApply, pool: docPool, post: docPost, notice: docNotice };
+  const DOC_TITLES = {
+    apply: "개인정보 수집·이용 및 제3자 제공 동의",
+    pool: "개인정보 수집·이용 및 제3자 제공 동의",
+    post: "구인 게시 동의 · 경비업법 안내",
+    notice: "운영 고지 · 이용약관 · 개인정보 처리방침"
+  };
+  function openDoc(kind) {
+    const build = DOC_BUILDERS[kind] || docNotice;
+    document.getElementById("doc-title").textContent = DOC_TITLES[kind] || "안내";
+    document.getElementById("doc-body").innerHTML = build();
+    document.getElementById("doc-modal").classList.add("open");
+  }
+  function closeDoc() { document.getElementById("doc-modal").classList.remove("open"); }
+
   function thumbMarkup(rec, kind) {
     const label = kind === "cert" ? "이수증" : "이력서";
     const local = kind === "cert" ? rec.certImg : rec.resImg;
@@ -1351,8 +2052,7 @@
     if (parts.length !== 2) return;
     const url = await loadCloudImage(parts[0], parts[1], btn);
     if (!url) return;
-    renderApplies();
-    renderPool();
+    renderManage();
     const zoom = document.getElementById("zoom-img");
     if (zoom) {
       zoom.src = url;
@@ -1367,9 +2067,10 @@
   let alResData = "";
   let aResData = "";
 
-  const NOW_Y = 2026;
-  const NOW_M = 12;
-  const NOW_D = 16;
+  const TODAY = new Date();
+  const NOW_Y = TODAY.getFullYear();
+  const NOW_M = TODAY.getMonth() + 1;
+  const NOW_D = TODAY.getDate();
 
   function initYearMonthSelects() {
     document.querySelectorAll(".birth-sel").forEach(sel => {
@@ -1415,19 +2116,19 @@
   function checkThreeYearValid(eduY, eduM, eduD, status, retY, retM, retD) {
     const eduLabel = `${eduY}.${String(eduM).padStart(2, "0")}.${String(eduD).padStart(2, "0")} 이수`;
     if (status === "재직중") {
-      return { valid: true, summary: `${eduLabel} · 현재 재직중`, text: "🟢 배치신고 가능 (현재 경비직 재직중 · 유효)" };
+      return { valid: true, summary: `${eduLabel} · 현재 재직중`, text: "🟢 신임교육 요건 충족 (현재 경비직 재직중)" };
     }
     if (withinThreeYears(eduY, eduM, eduD)) {
-      return { valid: true, summary: `${eduLabel} (3년 이내)`, text: `🟢 배치신고 가능 (${eduLabel} · 3년 내 유효)` };
+      return { valid: true, summary: `${eduLabel} (3년 이내)`, text: `🟢 신임교육 요건 충족 (${eduLabel} · 3년 이내)` };
     }
     if (status === "퇴직") {
       const retLabel = `${retY}.${String(retM).padStart(2, "0")}.${String(retD).padStart(2, "0")} 퇴직`;
       if (withinThreeYears(retY, retM, retD)) {
-        return { valid: true, summary: `${eduLabel} · ${retLabel}`, text: `🟢 배치신고 가능 (${retLabel} · 3년 내 유효)` };
+        return { valid: true, summary: `${eduLabel} · ${retLabel}`, text: `🟢 신임교육 요건 충족 (${retLabel} · 3년 이내 근무)` };
       }
       return { valid: false, summary: `${eduLabel} · ${retLabel}`, text: `🔴 재이수 필요 (이수·최근 퇴직 모두 3년 경과)` };
     }
-    return { valid: false, summary: `${eduLabel} · 경력없음`, text: `🔴 재이수 필요 (신임교육 이수 후 3년 경과)` };
+    return { valid: false, summary: `${eduLabel} · 경력없음`, text: `🔴 재이수 필요 (신임교육 이수 후 3년 경과 · 경비 근무 경력 없음)` };
   }
 
   function bindValidPreview(prefix) {
@@ -1740,61 +2441,279 @@
       box.innerHTML = '<div class="job-card"><p style="margin:0;color:var(--muted);">해당 지역에 등록된 대근 공고가 없습니다.</p></div>';
       return;
     }
-    box.innerHTML = list.map(j => `
-      <article class="job-card">
+    box.innerHTML = list.map(j => {
+      const closed = !!j.closed;
+      const sample = !!j.sample;
+      let action = "";
+      if (closed) {
+        action = '<button class="btn btn-primary" disabled>📕 모집이 마감된 공고입니다</button>';
+      } else if (sample) {
+        action = '<button class="btn btn-primary" disabled>샘플 공고 · 지원 불가(안내용)</button>' +
+          '<div class="hint" style="text-align:center;">🏢 공고 올리기 탭에서 실제 공고를 등록하면 지원 버튼이 열립니다.</div>';
+      } else {
+        action = '<button class="btn btn-primary apply-open-btn" data-id="' + j.id + '">10초 간편 지원하기</button>';
+      }
+      return `
+      <article class="job-card${closed ? " closed" : ""}">
         <div class="job-top">
           <span class="urg ${j.urgent ? "" : "normal"}">${j.urgent ? "🚨 긴급 대근" : "📅 단기 대근"}</span>
           <span class="verified">${j.orgType === "self_apt" ? "✔ 자치관리 고유번호 확인" : "✔ 사업자 확인"} · ${j.company}</span>
         </div>
+        ${sample || closed ? `<div style="margin:6px 0 2px;">${sample ? '<span class="badge-sample">📋 샘플 공고(안내용)</span> ' : ""}${closed ? '<span class="badge-closed">📕 모집 마감됨</span>' : ""}</div>` : ""}
         <h3 class="job-title">${j.site}</h3>
         <div class="job-meta">📍 <strong>지역</strong> ${j.region}</div>
         <div class="job-meta">🕒 <strong>일시</strong> ${j.schedule}</div>
         <div class="job-meta">📋 <strong>조건</strong> ${j.req}</div>
         ${j.manager ? `<div class="job-meta">👤 <strong>담당</strong> ${j.manager} ${j.role || ""}</div>` : ""}
-        <div class="pay">일당 ${Number(j.pay).toLocaleString()}원</div>
-        <button class="btn btn-primary apply-open-btn" data-id="${j.id}">10초 간편 지원하기</button>
+        <div class="pay"${closed ? ' style="color:#64748b;"' : ""}>일당 ${Number(j.pay).toLocaleString()}원</div>
+        ${action}
       </article>
-    `).join("");
+    `;
+    }).join("");
 
     box.querySelectorAll(".apply-open-btn").forEach(btn => {
       btn.addEventListener("click", () => openModal(btn.dataset.id));
     });
   }
 
-  function renderApplies() {
-    const box = document.getElementById("apply-list");
-    if (!state.applies.length) {
-      box.innerHTML = '<p style="margin:0;font-size:13.5px;color:var(--muted);">아직 접수된 지원 내역이 없습니다. 일자리 탭에서 10초 지원을 테스트해 보세요.</p>';
+  function applicantRow(a, opts) {
+    const showPii = !!(opts && opts.pii);
+    const who = showPii
+      ? `<div class="pii">${a.name} ${a.birth ? `· ${a.birth}` : ""} <span style="font-weight:700;color:#0f172a;">(${a.phone})</span></div>`
+      : `<div class="pii">${fmtBirth(a.birth)} · ${areaShort(a.area)}</div>`;
+    return `<div class="applicant-row">
+      ${who}
+      <div style="margin:4px 0;">
+        ${a.isActiveGuard ? '<span class="badge-active">✔ 현직 경비원</span>' : ''}
+        ${(a.certImg || a.cert) ? '<span class="badge-cert">✔ 이수증 첨부</span>' : ''}
+        ${(a.resImg || a.res) ? '<span class="badge-cert">✔ 이력서 첨부</span>' : ''}
+      </div>
+      ${showPii ? `<div style="font-size:13px;color:var(--text);">현장: ${a.site || "-"} · 거주: ${a.area || "-"}</div>` : ""}
+      ${a.exp ? `<div style="font-size:13px;color:var(--navy-2);font-weight:700;margin-top:2px;">📄 경비 경력: ${a.exp}</div>` : ""}
+      <div style="margin-top:4px;"><span class="badge-valid">🟢 3년 내 유효 · ${a.edu || "이수일 미입력"}</span> <span style="font-size:12px;color:var(--muted);">${a.time || ""}</span></div>
+      ${showPii ? `<div style="display:flex;gap:8px;flex-wrap:wrap;">${thumbMarkup(a, "cert")}${thumbMarkup(a, "res")}</div>` : ""}
+    </div>`;
+  }
+
+  function renderJobManage() {
+    const box = document.getElementById("job-manage-list");
+    if (!box) return;
+    const jobs = [...(state.jobs || [])].sort((a, b) => num(b.ts) - num(a.ts));
+    if (!jobs.length) {
+      box.innerHTML = '<p style="margin:0;font-size:13.5px;color:var(--muted);">등록된 공고가 없습니다. [🏢 공고 올리기] 탭에서 첫 공고를 올리면 관리 비밀번호가 함께 생깁니다.</p>';
       return;
     }
-    const sorted = [...state.applies].sort((a, b) => ((b.certImg ? 2 : 0) + (b.isActiveGuard ? 1 : 0)) - ((a.certImg ? 2 : 0) + (a.isActiveGuard ? 1 : 0)));
-    box.innerHTML = sorted.map(a => `
-      <div style="border-top:1px solid var(--border);padding:12px 0;">
-        <div style="font-weight:800;color:var(--navy);font-size:15px;">
-          ${a.name} ${a.birth ? `· ${a.birth}` : ""} (${a.phone})
+    box.innerHTML = jobs.map(job => {
+      const bound = (state.applies || []).filter(a => a.jobId === job.id);
+      const open = !!unlockedJobs[job.id];
+      const cert = bound.filter(a => a.cert || a.certImg).length;
+      return `<div style="border-top:1px solid var(--border);padding:12px 0;">
+        <div class="manage-title">${job.closed ? '<span class="badge-closed">📕 마감</span> ' : ''}${job.sample ? '<span class="badge-sample">샘플</span> ' : ''}${job.site}</div>
+        <div class="manage-sub">${job.company} · ${job.region} · 일당 ${Number(job.pay).toLocaleString()}원 · <strong>접수 ${bound.length}명</strong>${cert ? ` (이수증 ${cert}명)` : ""}</div>
+        <div class="manage-actions">
+          ${open
+            ? `<button type="button" class="mini-btn" data-act="lock" data-id="${job.id}">🔒 잠금</button>`
+            : `<button type="button" class="mini-btn primary" data-act="unlock" data-id="${job.id}">🔑 지원자 보기(비밀번호)</button>`}
+          <button type="button" class="mini-btn ${job.closed ? "" : "warn"}" data-act="close" data-id="${job.id}">${job.closed ? "↩ 마감 취소" : "📕 모집 마감"}</button>
+          <button type="button" class="mini-btn danger" data-act="delete" data-id="${job.id}">🗑 공고 삭제</button>
         </div>
-        <div style="margin:4px 0;">
-          ${a.isActiveGuard ? '<span class="badge-active">✔ 현직 경비원</span>' : ''}
-          ${(a.certImg || a.cert) ? '<span class="badge-cert">✔ 이수증 첨부 · 우선 매칭</span>' : ''}
-          ${(a.resImg || a.res) ? '<span class="badge-cert">✔ 이력서 첨부</span>' : ''}
+        ${open
+          ? (bound.length
+            ? bound.map(a => applicantRow(a, { pii: true })).join("")
+            : '<p style="margin:8px 0 0;font-size:13px;color:var(--muted);">아직 지원자가 없습니다.</p>')
+          : `<div class="lock-note" style="margin-top:8px;">🔒 지원자 ${bound.length}명의 이름·연락처·생년·이수증 사진은 <strong>비밀번호 확인 후</strong> 표시됩니다.<br/>${job.sample ? "샘플 공고 관리 PIN: <strong>0000</strong>" : "공고 등록 때 정한 4자리를 넣어 주세요."}</div>`}
+      </div>`;
+    }).join("");
+  }
+
+  function renderUnassigned() {
+    const box = document.getElementById("apply-list");
+    if (!box) return;
+    const loose = (state.applies || []).filter(a => !a.jobId);
+    if (!loose.length) {
+      box.innerHTML = '<p style="margin:0;font-size:13.5px;color:var(--muted);">공고에 묶이지 않은 지원 건이 없습니다.</p>';
+      return;
+    }
+    if (!masterUnlocked) {
+      box.innerHTML = `<div class="lock-note">🔒 옛 접수 건 ${loose.length}건의 개인정보는 <strong>운영자 인증</strong> 후에만 표시됩니다.<br/>
+        <button type="button" class="mini-btn primary" style="margin-top:8px;" data-act="master">🔒 운영자 인증</button></div>`;
+      return;
+    }
+    box.innerHTML = loose.map(a => applicantRow(a, { pii: true })).join("");
+  }
+
+  function renderPool() {
+    const box = document.getElementById("pool-list");
+    const cnt = document.getElementById("pool-count");
+    const csvLink = document.getElementById("csv-download");
+    const unlockBtn = document.getElementById("pool-unlock-btn");
+    const pool = [...(state.pool || [])].sort((a, b) => ((b.certImg ? 2 : 0) + (b.isActiveGuard ? 1 : 0)) - ((a.certImg ? 2 : 0) + (a.isActiveGuard ? 1 : 0)));
+    cnt.textContent = String(pool.length);
+    if (unlockBtn) {
+      unlockBtn.textContent = masterUnlocked ? "🔓 인증됨 · 잠금" : "🔒 운영자 인증";
+      unlockBtn.dataset.act = "master";
+    }
+    if (csvLink) csvLink.style.display = masterUnlocked ? "inline-block" : "none";
+
+    if (!pool.length) {
+      box.innerHTML = '<p style="margin:0;font-size:13.5px;color:var(--muted);">아직 알림 신청한 인원이 없습니다. "🔔 급구 알림 신청" 탭에서 테스트해 보세요.</p>';
+      if (csvLink) csvLink.href = "#";
+      return;
+    }
+
+    if (!masterUnlocked) {
+      const byRegion = {};
+      let certCnt = 0, activeCnt = 0;
+      pool.forEach(p => {
+        const key = areaShort(p.area);
+        byRegion[key] = (byRegion[key] || 0) + 1;
+        if (p.cert || p.certImg) certCnt++;
+        if (p.isActiveGuard) activeCnt++;
+      });
+      box.innerHTML = `<div class="stat-row">
+          <span class="stat-chip">전체 ${pool.length}명</span>
+          <span class="stat-chip">이수증 있음 ${certCnt}명</span>
+          <span class="stat-chip">현직 경비원 ${activeCnt}명</span>
         </div>
-        <div style="font-size:13px;color:var(--text);">현장: ${a.site} · 거주: ${a.area}</div>
-        ${a.exp ? `<div style="font-size:13px;color:var(--navy-2);font-weight:700;margin-top:2px;">📄 경비 경력: ${a.exp}</div>` : ""}
-        <div style="margin-top:4px;"><span class="badge-valid">🟢 3년 내 유효 · ${a.edu} · 결격없음 확인</span> <span style="font-size:12px;color:var(--muted);">${a.time}</span></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          ${thumbMarkup(a, "cert")}
-          ${thumbMarkup(a, "res")}
-        </div>
-      </div>
-    `).join("");
+        <div class="lock-note" style="text-align:left;">🔒 <strong>비식별 요약만 표시됩니다.</strong> 실명·연락처·이수증 사진은 운영자 인증 후 열립니다.<br/>
+          <span style="font-size:12.5px;">${Object.keys(byRegion).map(k => k + " " + byRegion[k] + "명").join(" · ")}</span>
+          <div style="margin-top:8px;"><button type="button" class="mini-btn primary" data-act="master">🔒 운영자 인증</button></div>
+        </div>` +
+        pool.map(p => `<div class="applicant-row" style="opacity:.9;">
+          <div class="pii">${areaShort(p.area)} · ${fmtBirth(p.birth)} · ${p.isActiveGuard ? "현직" : "신임·경력"}</div>
+          <div style="font-size:12.5px;color:var(--muted);">희망 ${(p.regions || []).slice(0, 3).join(", ")}${(p.regions || []).length > 3 ? " 외" : ""} · ${p.shift || ""} · 신청 ${p.time || ""}</div>
+        </div>`).join("");
+      if (csvLink) csvLink.href = "#";
+      return;
+    }
+
+    box.innerHTML = pool.map(p => applicantRow(Object.assign({}, p, { site: "인재풀" }), { pii: true }) +
+      `<div style="margin:-4px 0 8px;"><button type="button" class="mini-btn danger" data-act="del-pool" data-id="${p.id}">🗑 이 신청 파기</button></div>`).join("");
+    if (csvLink) csvLink.href = buildPoolCsv(pool);
+  }
+
+  function buildPoolCsv(pool) {
+    const header = "\uFEFF이름,출생연도,휴대폰번호,거주지,경비경력,희망지역,가능근무,현직여부,신임교육유효확인,이수증첨부,이력서첨부,결격없음동의,개인정보동의,신청일시\n";
+    const rows = pool.map(p =>
+      [p.name, p.birth || "", p.phone, p.area || "", p.exp || "", (p.regions || []).join(" / "), p.shift, p.isActiveGuard ? "현직경비원" : "일반", p.edu, (p.certImg || p.cert) ? "첨부완료" : "미첨부", (p.resImg || p.res) ? "첨부완료" : "미첨부", "동의", p.ack ? "동의" : "미기록", p.time]
+        .map(v => '"' + String(v).replace(/"/g, '""') + '"')
+        .join(",")
+    ).join("\n");
+    const blob = new Blob([header + rows], { type: "text/csv;charset=utf-8;" });
+    return URL.createObjectURL(blob);
+  }
+
+  function renderManage() {
+    renderJobManage();
+    renderPool();
+    renderUnassigned();
+  }
+
+  async function handleManageAction(act, id) {
+    const job = (state.jobs || []).find(j => j.id === id);
+    if (act === "unlock" && job) { unlockJob(job); return; }
+    if (act === "lock" && job) { delete unlockedJobs[job.id]; renderManage(); showToast("지원자 정보를 잠갔습니다."); return; }
+    if (act === "close" && job) {
+      if (!unlockedJobs[job.id]) { unlockJob(job, function () { handleManageAction("close", id); }); return; }
+      if (job.closed) {
+        askConfirm({
+          title: "마감을 취소할까요?",
+          body: job.site + "\n다시 지원을 받고 목록에 공고가 표시됩니다.",
+          okText: "마감 취소",
+          onOk: function () { toggleCloseJob(job); }
+        });
+        return;
+      }
+      askConfirm({
+        title: "모집을 마감할까요?",
+        body: job.site + "\n마감하면 목록에 '마감됨'으로 표시되고 새 지원을 받지 않습니다.\n지원자 정보는 마감 후 30일 안에 자동 파기됩니다(그 전에 [공고 삭제]하면 즉시 파기).",
+        okText: "📕 모집 마감",
+        danger: true,
+        onOk: function () { toggleCloseJob(job); }
+      });
+      return;
+    }
+    if (act === "delete" && job) {
+      if (!unlockedJobs[job.id]) { unlockJob(job, function () { handleManageAction("delete", id); }); return; }
+      const bound = (state.applies || []).filter(a => a.jobId === job.id).length;
+      askConfirm({
+        title: "공고를 완전히 삭제할까요?",
+        body: job.site + "\n공고와 함께 접수된 지원자 정보 " + bound + "건, 이수증·이력서 사진이 서버에서 즉시 파기됩니다. 되돌릴 수 없습니다.",
+        okText: "🗑 삭제하고 파기",
+        danger: true,
+        onOk: async function () {
+          await deleteJobDeep(job);
+          showToast("공고와 지원자 정보를 파기했습니다.");
+        }
+      });
+      return;
+    }
+    if (act === "master") {
+      if (masterUnlocked) { masterUnlocked = false; renderManage(); showToast("운영자 잠금을 해제했습니다."); }
+      else unlockMaster();
+      return;
+    }
+    if (act === "del-pool") {
+      const rec = (state.pool || []).find(p => p.id === id);
+      askConfirm({
+        title: "인재풀 신청을 파기할까요?",
+        body: (rec ? rec.name + " 님" : "이 신청") + "의 연락처·이수증 사진을 서버에서 삭제합니다. 되돌릴 수 없습니다.",
+        okText: "🗑 파기",
+        danger: true,
+        onOk: async function () {
+          addTomb("pool", id);
+          state.pool = (state.pool || []).filter(p => p.id !== id);
+          saveState(state);
+          renderManage();
+          await delImages([id]);
+          await cloudSync({ silent: true });
+          showToast("인재풀 신청을 파기했습니다.");
+        }
+      });
+      return;
+    }
+    if (act === "reset-all") { resetAllData(); return; }
+  }
+
+  async function resetAllData() {
+    askConfirm({
+      title: "테스트 데이터를 모두 초기화할까요?",
+      body: "서버에 있는 모든 공고·지원자·인재풀 기록과 이수증 사진을 파기하고 기본 샘플 공고만 남깁니다. 되돌릴 수 없습니다.",
+      okText: "모두 파기",
+      danger: true,
+      onOk: async function () {
+        const imgs = [];
+        (state.applies || []).forEach(a => { addTomb("applies", a.id); imgs.push(a.id); });
+        (state.pool || []).forEach(p => { addTomb("pool", p.id); imgs.push(p.id); });
+        (state.jobs || []).forEach(j => addTomb("jobs", j.id));
+        state = {
+          jobs: defaultJobs.map(j => Object.assign({}, j)),
+          applies: [], pool: [],
+          companies: state.companies || [],
+          tombstones: state.tombstones
+        };
+        state.tombstones.jobs = state.tombstones.jobs.filter(id => !state.jobs.some(j => j.id === id));
+        Object.keys(unlockedJobs).forEach(k => delete unlockedJobs[k]);
+        masterUnlocked = false;
+        saveState(state);
+        renderJobs(); renderManage();
+        await delImages(imgs);
+        await cloudSync({ silent: true });
+        showToast("테스트 데이터를 파기하고 샘플로 초기화했습니다.");
+      }
+    });
   }
 
   function openModal(jobId) {
     const job = state.jobs.find(j => j.id === jobId);
     if (!job) return;
+    if (job.closed) { showToast("모집이 마감된 공고입니다."); return; }
+    if (job.sample) { showToast("샘플 공고는 지원할 수 없습니다. 공고를 등록한 뒤 테스트해 주세요."); return; }
     document.getElementById("a-job-id").value = job.id;
     document.getElementById("m-title").textContent = job.site + " 지원";
-    document.getElementById("m-sub").textContent = job.company + " · 일당 " + Number(job.pay).toLocaleString() + "원";
+    document.getElementById("m-sub").textContent = job.company + " · 일당 " + Number(job.pay).toLocaleString() + "원 · 입력한 정보는 이 공고 업체에만 전달됩니다.";
+    const c1 = document.getElementById("a-consent");
+    if (c1) c1.checked = false;
     document.getElementById("apply-modal").classList.add("open");
   }
 
@@ -1808,6 +2727,7 @@
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      if (btn.dataset.tab === "manage") renderManage();
     });
   });
 
@@ -1962,13 +2882,74 @@
 
     document.getElementById("p-shift-type").addEventListener("change", (e) => {
       const v = e.target.value;
-      if (v === "격일제") { ts.value = "07:00"; te.value = "07:00"; }
-      else if (v === "3교대") { ts.value = "07:00"; te.value = "15:00"; }
-      else if (v === "일근제") { ts.value = "09:00"; te.value = "18:00"; }
-      else if (v === "야간전담") { ts.value = "22:00"; te.value = "07:00"; }
+      const brk = document.getElementById("p-break");
+      if (v === "격일제") { ts.value = "07:00"; te.value = "07:00"; if (brk) brk.value = "8"; }
+      else if (v === "3교대") { ts.value = "07:00"; te.value = "15:00"; if (brk) brk.value = "1"; }
+      else if (v === "일근제") { ts.value = "09:00"; te.value = "18:00"; if (brk) brk.value = "1"; }
+      else if (v === "야간전담") { ts.value = "22:00"; te.value = "07:00"; if (brk) brk.value = "2"; }
+      else if (v === "직접시간선택") { if (brk) brk.value = "1"; }
+      updateMinWageBox();
     });
+    const brkEl = document.getElementById("p-break");
+    if (brkEl && !brkEl.dataset.touched) brkEl.value = "8";
   }
   initScheduleFilters();
+
+  /* ── 최저임금 환산 시급 자동 점검 (2026년 10,320원 / 2027년 10,700원) ── */
+  function minWageFor(dateIso) {
+    const d = String(dateIso || "");
+    let rate = MIN_WAGE[0];
+    MIN_WAGE.forEach(function (r) { if (!d || d >= r.from) rate = r; });
+    return rate;
+  }
+  function shiftHours() {
+    const ts = document.getElementById("p-time-start").value;
+    const te = document.getElementById("p-time-end").value;
+    const a = Number(String(ts).slice(0, 2)) * 60 + Number(String(ts).slice(3, 5));
+    const b = Number(String(te).slice(0, 2)) * 60 + Number(String(te).slice(3, 5));
+    let mins = b - a;
+    if (mins <= 0) mins += 24 * 60;
+    return mins / 60;
+  }
+  function firstDateIso() {
+    const el = document.querySelector("#date-ranges-box .dr-start");
+    return el ? el.value : "";
+  }
+  function updateMinWageBox() {
+    const box = document.getElementById("p-minwage-box");
+    if (!box) return { ok: true };
+    const pay = Number(document.getElementById("p-pay").value) || 0;
+    const brk = Number(document.getElementById("p-break").value) || 0;
+    const nominal = shiftHours();
+    const eff = Math.max(1, nominal - brk);
+    const rate = minWageFor(firstDateIso());
+    if (!pay) {
+      box.className = "warn-box";
+      box.textContent = "일당과 근무시간을 입력하면 최저임금 환산 시급을 바로 확인해 드립니다.";
+      return { ok: true, hourly: 0 };
+    }
+    const hourly = Math.round(pay / eff);
+    const ok = hourly >= rate.hourly;
+    box.className = "warn-box" + (ok ? " ok" : "");
+    if (ok) {
+      box.innerHTML = "🟢 환산 시급 <strong>" + hourly.toLocaleString() + "원</strong> · " + rate.label + " 최저임금 " + rate.hourly.toLocaleString() + "원 이상 ✓" +
+        "<br/><span style=\"font-size:12px;\">근무 " + nominal + "시간 − 휴게 " + brk + "시간 = 실근로 " + eff + "시간 기준 (야간가산·수당 반영 전 참고값)</span>";
+    } else {
+      const need = Math.ceil(rate.hourly * eff / 1000) * 1000;
+      box.innerHTML = "🔴 <strong>최저임금 미달 — 등록할 수 없습니다</strong><br/>환산 시급 " + hourly.toLocaleString() + "원 < " + rate.label + " 최저임금 " + rate.hourly.toLocaleString() + "원" +
+        "<br/><span style=\"font-size:12px;\">근무 " + nominal + "시간 − 휴게 " + brk + "시간 = 실근로 " + eff + "시간. 일당을 약 " + need.toLocaleString() + "원 이상으로 올리거나, 휴게시간을 근로계약서대로 맞춰 주세요.</span>" +
+        "<br/><span style=\"font-size:12px;\">최저임금 미달 구인정보는 게시할 수 없습니다(직업안정법 제25조 · 시행령 제28조 제6호).</span>";
+    }
+    return { ok: ok, hourly: hourly, rate: rate, eff: eff };
+  }
+  ["p-pay", "p-break", "p-time-start", "p-time-end"].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("input", updateMinWageBox);
+    if (el) el.addEventListener("change", updateMinWageBox);
+  });
+  const brkInput = document.getElementById("p-break");
+  if (brkInput) brkInput.addEventListener("input", function () { brkInput.dataset.touched = "1"; });
+  setTimeout(updateMinWageBox, 0);
 
   function formatKoDate(iso) {
     if (!iso) return "";
@@ -1977,12 +2958,19 @@
     return `${d.getMonth() + 1}/${d.getDate()}(${days[d.getDay()]})`;
   }
 
-  document.getElementById("post-form").addEventListener("submit", (e) => {
+  document.getElementById("post-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!runCompanyVerify()) {
       showToast("사업자등록번호·경비업 허가번호 [업체 확인]을 먼저 통과해야 합니다.");
       return;
     }
+    const pin = String(document.getElementById("p-pin").value || "").replace(/[^0-9]/g, "");
+    const pin2 = String(document.getElementById("p-pin2").value || "").replace(/[^0-9]/g, "");
+    if (!/^\d{4}$/.test(pin)) { showToast("공고 관리 비밀번호를 숫자 4자리로 입력해 주세요."); return; }
+    if (pin !== pin2) { showToast("관리 비밀번호 두 칸이 서로 다릅니다. 다시 확인해 주세요."); return; }
+    if (!document.getElementById("p-consent").checked) { showToast("구인 게시 및 담당자 연락처 공개 동의가 필요합니다."); return; }
+    const mw = updateMinWageBox();
+    if (!mw.ok) { showToast("최저임금 미달입니다. 일당이나 휴게시간을 조정해야 등록할 수 있습니다."); return; }
     const orgType = document.getElementById("p-org-type").value;
     const coName = document.getElementById("p-company").value.trim();
     const bizNo = document.getElementById("p-bizno").value.trim();
@@ -2015,18 +3003,27 @@
       manager: managerName,
       role: managerRole,
       phone: phoneNo,
-      req: document.getElementById("p-req").value.trim()
+      req: document.getElementById("p-req").value.trim(),
+      pinSalt: randomSalt(),
+      sample: 0,
+      closed: 0,
+      closedTs: 0
     };
+    const newSalt = newJob.pinSalt;
+    newJob.pinHash = await hashPin(pin, newSalt);
     state.jobs.unshift(newJob);
     saveState(state);
     renderJobs();
-    cloudSync();
+    const okCloud = await cloudSync();
     e.target.reset();
     document.getElementById("p-pay").value = "170000";
+    document.getElementById("p-consent").checked = false;
+    const brkEl2 = document.getElementById("p-break");
+    if (brkEl2) { delete brkEl2.dataset.touched; brkEl2.value = "8"; }
     initScheduleFilters();
     if ((state.companies || []).length) applyCompanyToForm(state.companies[0]);
     document.querySelector('.tab-btn[data-tab="jobs"]').click();
-    showToast("업체 확인 완료! 다음부터는 업체 정보가 자동 태그됩니다.");
+    showToast(okCloud ? "공고 등록 완료! 관리 비밀번호 4자리를 꼭 기억해 두세요." : "공고를 이 기기에 저장했습니다(서버 연결 대기). 관리 비밀번호 4자리를 기억해 두세요.");
   });
 
   renderSavedCompanies();
@@ -2079,12 +3076,22 @@
       showToast("신임교육 이수/퇴직 후 3년이 지나 지원할 수 없습니다.");
       return;
     }
+    const consent = document.getElementById("a-consent");
+    if (!consent || !consent.checked) {
+      showToast("[필수] 개인정보 수집·이용 및 구인업체 제공 동의를 체크해 주세요.");
+      return;
+    }
     const isActiveGuard = document.getElementById("a-work-status").value === "재직중";
     const jobId = document.getElementById("a-job-id").value;
     const job = state.jobs.find(j => j.id === jobId);
+    if (!job) { showToast("공고를 찾을 수 없습니다."); return; }
+    if (job.closed) { showToast("이미 마감된 공고입니다."); return; }
     state.applies.unshift({
       id: "a" + Date.now() + Math.floor(Math.random() * 1000),
       ts: Date.now(),
+      jobId: job.id,
+      mine: 1,
+      ack: 1,
       name: document.getElementById("a-name").value.trim(),
       birth: document.getElementById("a-birth").value,
       phone: document.getElementById("a-phone").value.trim(),
@@ -2094,60 +3101,20 @@
       isActiveGuard,
       certImg: aCertData || "",
       resImg: aResData || "",
-      site: job ? job.site : "-",
+      site: job.site,
       time: new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })
     });
     saveState(state);
-    renderApplies();
+    renderManage();
     cloudSync();
     document.getElementById("apply-modal").classList.remove("open");
     e.target.reset();
+    document.getElementById("a-consent").checked = false;
     resetACert();
     resetARes();
     updateAValid();
-    showToast("지원 완료! 담당자(" + (job ? job.phone : "") + ")에게 바로 연락하세요.");
+    showToast("지원 완료! 담당자(" + job.phone + ")에게 바로 연락하세요.");
   });
-
-  function renderPool() {
-    const box = document.getElementById("pool-list");
-    const cnt = document.getElementById("pool-count");
-    const csvLink = document.getElementById("csv-download");
-    const pool = [...(state.pool || [])].sort((a, b) => ((b.certImg ? 2 : 0) + (b.isActiveGuard ? 1 : 0)) - ((a.certImg ? 2 : 0) + (a.isActiveGuard ? 1 : 0)));
-    cnt.textContent = String(pool.length);
-
-    if (!pool.length) {
-      box.innerHTML = '<p style="margin:0;font-size:13.5px;color:var(--muted);">아직 알림 신청한 인원이 없습니다. "🔔 급구 알림 신청" 탭에서 테스트해 보세요.</p>';
-    } else {
-      box.innerHTML = pool.map(p => `
-        <div style="border-top:1px solid var(--border);padding:12px 0;">
-          <div style="font-weight:800;color:var(--navy);font-size:15px;">
-            ${p.name} ${p.birth ? `· ${p.birth}` : ""} (${p.phone})
-          </div>
-          <div style="margin:4px 0;">
-            ${p.isActiveGuard ? '<span class="badge-active">✔ 현직 경비원</span>' : ''}
-            ${(p.certImg || p.cert) ? '<span class="badge-cert">✔ 이수증 첨부 · 1순위</span>' : ''}
-            ${(p.resImg || p.res) ? '<span class="badge-cert">✔ 이력서 첨부</span>' : ''}
-          </div>
-          <div style="font-size:13px;color:var(--text);">거주: ${p.area || "-"} · 희망: ${p.regions.join(", ")} · ${p.shift}</div>
-          ${p.exp ? `<div style="font-size:13px;color:var(--navy-2);font-weight:700;margin-top:2px;">📄 경비 경력: ${p.exp}</div>` : ""}
-          <div style="margin-top:4px;"><span class="badge-valid">🟢 3년 내 유효 · ${p.edu} · 결격없음 확인</span> <span style="font-size:12px;color:var(--muted);">수신동의 (${p.time})</span></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            ${thumbMarkup(p, "cert")}
-            ${thumbMarkup(p, "res")}
-          </div>
-        </div>
-      `).join("");
-    }
-
-    const header = "\uFEFF이름,출생연도,휴대폰번호,거주지,경비경력,희망지역,가능근무,현직여부,신임교육유효확인,이수증첨부,이력서첨부,결격없음동의,수신동의,신청일시\n";
-    const rows = pool.map(p =>
-      [p.name, p.birth || "", p.phone, p.area || "", p.exp || "", p.regions.join(" / "), p.shift, p.isActiveGuard ? "현직경비원" : "일반", p.edu, p.certImg ? "첨부완료" : "미첨부", p.resImg ? "첨부완료" : "미첨부", "동의", "동의", p.time]
-        .map(v => '"' + String(v).replace(/"/g, '""') + '"')
-        .join(",")
-    ).join("\n");
-    const blob = new Blob([header + rows], { type: "text/csv;charset=utf-8;" });
-    csvLink.href = URL.createObjectURL(blob);
-  }
 
   document.getElementById("go-alert-btn").addEventListener("click", () => {
     document.querySelector('.tab-btn[data-tab="alert"]').click();
@@ -2159,6 +3126,11 @@
 
   document.getElementById("alert-form").addEventListener("submit", (e) => {
     e.preventDefault();
+    const consent = document.getElementById("al-consent");
+    if (!consent || !consent.checked) {
+      showToast("[필수] 개인정보 수집·이용 및 구인업체 제공 동의를 체크해 주세요.");
+      return;
+    }
     const res = updateAlValid();
     if (!res.valid) {
       showToast("신임교육 이수/퇴직 후 3년이 지나 재이수가 필요합니다.");
@@ -2174,6 +3146,8 @@
     state.pool.unshift({
       id: "p" + Date.now() + Math.floor(Math.random() * 1000),
       ts: Date.now(),
+      mine: 1,
+      ack: 1,
       name: document.getElementById("al-name").value.trim(),
       birth: document.getElementById("al-birth").value,
       area: document.getElementById("al-city").value + " " + document.getElementById("al-gu").value,
@@ -2188,9 +3162,11 @@
       time: new Date().toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
     });
     saveState(state);
-    renderPool();
+    renderManage();
     cloudSync();
     e.target.reset();
+    document.getElementById("al-consent").checked = false;
+    document.querySelectorAll("#al-regions .check-chip").forEach((c, i) => c.classList.toggle("selected", i === 0));
     resetAlCert();
     resetAlRes();
     updateAlValid();
@@ -2199,20 +3175,53 @@
   });
 
   document.getElementById("reset-btn").addEventListener("click", () => {
-    state = { jobs: defaultJobs, applies: [], pool: [], companies: state.companies || [] };
-    saveState(state);
-    cloudSig = "";
-    renderJobs();
-    renderApplies();
-    renderPool();
-    cloudSync();
-    showToast("샘플 데이터로 초기화했습니다.");
+    if (!masterUnlocked) { unlockMaster(function () { resetAllData(); }); return; }
+    resetAllData();
   });
 
   renderJobs();
-  renderApplies();
-  renderPool();
+  renderManage();
   startCloudSync();
+
+  /* ── 모달 · 잠금 · 동의 문서 연결 ── */
+  document.getElementById("pin-ok").addEventListener("click", submitPin);
+  document.getElementById("pin-cancel").addEventListener("click", closePin);
+  document.getElementById("pin-input").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); submitPin(); }
+  });
+  document.getElementById("pin-input").addEventListener("input", function (e) {
+    e.target.value = String(e.target.value || "").replace(/[^0-9]/g, "").slice(0, 4);
+  });
+  document.getElementById("pin-modal").addEventListener("click", function (e) {
+    if (e.target && e.target.id === "pin-modal") closePin();
+  });
+
+  document.getElementById("cf-ok").addEventListener("click", function () {
+    const cb = cfCtx && cfCtx.onOk;
+    closeConfirm();
+    if (cb) cb();
+  });
+  document.getElementById("cf-cancel").addEventListener("click", closeConfirm);
+  document.getElementById("confirm-modal").addEventListener("click", function (e) {
+    if (e.target && e.target.id === "confirm-modal") closeConfirm();
+  });
+
+  document.getElementById("doc-close").addEventListener("click", closeDoc);
+  document.getElementById("doc-close2").addEventListener("click", closeDoc);
+  document.getElementById("doc-modal").addEventListener("click", function (e) {
+    if (e.target && e.target.id === "doc-modal") closeDoc();
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target || !e.target.closest) return;
+    const docBtn = e.target.closest("[data-consent-doc]");
+    if (docBtn) { openDoc(docBtn.dataset.consentDoc); return; }
+    if (e.target.closest("#open-notice-btn")) { openDoc("notice"); return; }
+    const actBtn = e.target.closest("[data-act]");
+    if (actBtn) {
+      const act = actBtn.dataset.act;
+      handleManageAction(act, actBtn.dataset.id || "");
+    }
+  });
 
   const rollingAds = [
     { tag: "1/3 · 안경원", text: "<strong style='color:#1d4ed8;'>[중간 롤링 · 6초]</strong> 👓 OO안경원 · 경비원 누진다초점·돋보기 20% 특별할인" },
