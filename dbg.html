@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8" /><title>DB 연결 진단</title></head>
+<html lang="ko"><head><meta charset="utf-8" /><title>DB 연결 진단 v2</title></head>
 <body>
 <pre id="out">running…</pre>
 <script>
@@ -8,21 +8,26 @@
   const log = [];
   const url = "https://cuddly-polecat-112111.upstash.io";
   const token = "gQAAAAAAAbXvAAIgcDIzMGIyZjNmMDY2M2M0YjFkYjI0MTc5ZjIwYTAxM2NjZQ";
-  try {
-    log.push("origin=" + location.origin);
-    const t0 = Date.now();
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
-      body: JSON.stringify(["MGET", "gyeongbi24:jobs", "gyeongbi24:applies", "gyeongbi24:pool"]),
-      cache: "no-store"
-    });
-    log.push("status=" + res.status + " in " + (Date.now() - t0) + "ms");
-    const txt = await res.text();
-    log.push("body=" + txt.slice(0, 300));
-  } catch (e) {
-    log.push("ERROR=" + (e && e.name) + ": " + (e && e.message));
+  async function probe(label, payload) {
+    try {
+      const body = JSON.stringify(payload);
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+        body: body,
+        cache: "no-store"
+      });
+      const txt = await res.text();
+      log.push(label + " body=" + body.slice(0, 90) + " => " + res.status + " " + txt.slice(0, 160));
+    } catch (e) {
+      log.push(label + " ERROR=" + (e && e.message));
+    }
   }
+  await probe("A mget3", ["MGET", "gyeongbi24:jobs", "gyeongbi24:applies", "gyeongbi24:pool"]);
+  await probe("B set1", ["SET", "gyeongbi24:probe2", "hello"]);
+  await probe("C pipeline", [["SET", "gyeongbi24:probe3", "1"], ["SET", "gyeongbi24:probe4", "2"]]);
+  await probe("D mget wrapped", [["MGET", "gyeongbi24:jobs", "gyeongbi24:applies"]]);
+  await probe("E get", ["GET", "gyeongbi24:probe"]);
   out.textContent = log.join("\n");
 })();
 </script>
