@@ -1801,7 +1801,25 @@
       return true;
     });
     if (deadIds.length) delImages(deadIds);
+    Object.keys(deadJobs).forEach(function (jid) { purgeServerAppliesForJob(jid); });
     if (deadIds.length || Object.keys(deadJobs).length) cloudDirty = true;
+  }
+
+  /* 삭제된 공고에 묶인 지원 기록을 서버에서 직접 찾아 파기한다(이 기기가 아직 동기화하지 못한 건 포함). */
+  async function purgeServerAppliesForJob(jobId) {
+    const removed = [];
+    try {
+      const raw = await redisCall(["GET", cloudKey("applies")]);
+      const list = parseList(raw) || [];
+      const doomed = list.filter(function (a) { return a && a.jobId === jobId; });
+      if (!doomed.length) return removed;
+      const keep = list.filter(function (a) { return !(a && a.jobId === jobId); });
+      await redisCall(["SET", cloudKey("applies"), JSON.stringify(keep)]);
+      doomed.forEach(function (a) { addTomb("applies", a.id); removed.push(a.id); });
+      await delImages(removed);
+      state.applies = (state.applies || []).filter(function (a) { return a.jobId !== jobId; });
+    } catch (e) {}
+    return removed;
   }
 
   async function deleteJobDeep(job) {
@@ -1815,6 +1833,8 @@
     renderJobs();
     renderManage();
     await delImages(bound.map(function (a) { return a.id; }));
+    await purgeServerAppliesForJob(job.id);
+    saveState(state);
     await cloudSync({ silent: true });
   }
 
