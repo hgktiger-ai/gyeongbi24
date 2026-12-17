@@ -1271,8 +1271,8 @@
         });
       });
 
-      if (cmds.length) await redisCall(cmds);
-      if (imgCmds.length) await redisCall(imgCmds);
+      for (let ci = 0; ci < cmds.length; ci++) await redisCall(cmds[ci]);
+      for (let ii = 0; ii < imgCmds.length; ii++) await redisCall(imgCmds[ii]);
 
       state.jobs = mj.list.slice(0, CLOUD.max.jobs);
       state.applies = ma.list.slice(0, CLOUD.max.applies);
@@ -1293,7 +1293,9 @@
     } catch (e) {
       cloudOnline = false;
       const msg = (e && e.message) ? e.message : String(e);
-      setCloudStatus("offline", "⚪ 오프라인(임시저장) · 이 기기에만 저장됨 [" + msg.slice(0, 60) + "]");
+      setCloudStatus("offline", "⚪ 오프라인(임시저장) · 이 기기에만 저장됨");
+      const el = document.getElementById("cloud-status");
+      if (el) el.title = "동기화 지연: " + msg;
       return false;
     } finally {
       cloudBusy = false;
