@@ -567,6 +567,29 @@
       font-family: inherit;
       margin-bottom: 8px;
     }
+    .cloud-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 9px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+    .cloud-status.online { background: #16a34a; }
+    .cloud-status.syncing { background: #f59e0b; }
+    .cloud-status.offline { background: rgba(255, 255, 255, 0.2); }
+    .cloud-img-btn {
+      border: 0;
+      background: none;
+      padding: 0;
+      font: inherit;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -577,6 +600,7 @@
       <span class="badge-proto">0원 링크형 시제품</span>
     </div>
     <p>앱 설치 없이 링크로 바로 보는 경비원 긴급 대근 · 단기 일자리</p>
+    <div id="cloud-status" class="cloud-status syncing">⏳ 공용 서버 연결 중…</div>
   </header>
 
   <div class="install-banner" id="install-banner" hidden>
@@ -1061,6 +1085,278 @@
     try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
   }
 
+  /* ─────────────────────────────────────────────────────────────────
+     공용 실시간 DB (Upstash Redis REST) 동기화
+     - 순수 fetch() 만 사용 (외부 CDN·SDK 없음)
+     - 회선이 막힌 환경(피클 미니앱·지하·비행기모드)에서는 자동으로
+       localStorage 전용 '오프라인(임시저장)' 모드로 동작한다.
+     - 저장 대상: 구인 공고 / 지원 내역 / 급구 알림(인재풀)
+       사진(이수증·이력서)은 목록 대역폭을 아끼기 위해 별도 키로 보관한다.
+     ───────────────────────────────────────────────────────────────── */
+  const CLOUD = {
+    url: "https://cuddly-polecat-112111.upstash.io",
+    token: "gQAAAAAAAbXvAAIgcDIzMGIyZjNmMDY2M2M0YjFkYjI0MTc5ZjIwYTAxM2NjZQ",
+    prefix: "gyeongbi24:",
+    pollMs: 20000,
+    max: { jobs: 300, applies: 800, pool: 800 }
+  };
+
+  const imgCache = {};
+  let cloudOnline = false;
+  let cloudBusy = false;
+  let cloudDirty = false;
+  let cloudStarted = false;
+  let cloudSig = "";
+
+  function cloudKey(kind) { return CLOUD.prefix + kind; }
+  function imgKey(id, kind) { return CLOUD.prefix + "img:" + id + ":" + kind; }
+
+  function setCloudStatus(mode, text) {
+    const el = document.getElementById("cloud-status");
+    if (!el) return;
+    el.className = "cloud-status " + mode;
+    el.textContent = text;
+  }
+
+  async function redisCall(payload) {
+    const res = await fetch(CLOUD.url, {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + CLOUD.token, "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      cache: "no-store"
+    });
+    if (!res.ok) throw new Error("cloud_http_" + res.status);
+    const data = await res.json();
+    if (data && data.error) throw new Error(String(data.error));
+    return data ? data.result : null;
+  }
+
+  function txt(v, n) { return String(v == null ? "" : v).slice(0, n || 120); }
+  function num(v) { const n = Number(v); return isFinite(n) ? n : 0; }
+
+  function makeId(kind, r) {
+    const seed = [kind, r.name || r.company || "", r.phone || "", r.time || r.schedule || "", r.site || ""].join("|");
+    let h = 0;
+    for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+    return kind.charAt(0) + h.toString(36);
+  }
+
+  function lightJob(j) {
+    return {
+      id: j.id || makeId("jobs", j),
+      urgent: !!j.urgent,
+      orgType: j.orgType || "company",
+      company: txt(j.company, 60),
+      site: txt(j.site, 80),
+      region: txt(j.region, 20),
+      schedule: txt(j.schedule, 120),
+      pay: num(j.pay),
+      manager: txt(j.manager, 20),
+      role: txt(j.role, 20),
+      phone: txt(j.phone, 20),
+      req: txt(j.req, 200),
+      ts: num(j.ts) || Date.now()
+    };
+  }
+
+  function lightApplicant(kind, r) {
+    const out = {
+      id: r.id || makeId(kind, r),
+      name: txt(r.name, 20),
+      birth: txt(r.birth, 20),
+      phone: txt(r.phone, 20),
+      area: txt(r.area, 40),
+      exp: txt(r.exp, 200),
+      edu: txt(r.edu, 120),
+      isActiveGuard: !!r.isActiveGuard,
+      time: txt(r.time, 30),
+      ts: num(r.ts) || Date.now()
+    };
+    if (kind === "applies") out.site = txt(r.site, 80);
+    if (kind === "pool") {
+      out.regions = Array.isArray(r.regions) ? r.regions.slice(0, 12).map(function (x) { return txt(x, 20); }) : [];
+      out.shift = txt(r.shift, 30);
+    }
+    if (r.certImg || r.cert) out.cert = 1;
+    if (r.resImg || r.res) out.res = 1;
+    return out;
+  }
+
+  function lightRecord(kind, r) {
+    return kind === "jobs" ? lightJob(r) : lightApplicant(kind, r);
+  }
+
+  function parseList(raw) {
+    if (!raw) return null;
+    try {
+      const v = JSON.parse(raw);
+      return Array.isArray(v) ? v : null;
+    } catch (e) { return null; }
+  }
+
+  function mergeById(kind, localArr, cloudArr) {
+    const cloudMap = {};
+    (cloudArr || []).forEach(function (r) { if (r && r.id) cloudMap[r.id] = r; });
+    const seen = {};
+    const out = [];
+    let missingOnServer = 0;
+    (localArr || []).forEach(function (r) {
+      if (!r) return;
+      const id = r.id || makeId(kind, r);
+      if (seen[id]) return;
+      seen[id] = 1;
+      const c = cloudMap[id];
+      let merged;
+      if (c) {
+        merged = Object.assign({}, c, { id: id });
+        if (num(r.ts) > num(c.ts)) merged.ts = num(r.ts);
+      } else {
+        missingOnServer++;
+        merged = Object.assign({}, lightRecord(kind, r), { id: id });
+      }
+      if (r.certImg) merged.certImg = r.certImg;
+      if (r.resImg) merged.resImg = r.resImg;
+      if (r.certImg || r.cert) merged.cert = 1;
+      if (r.resImg || r.res) merged.res = 1;
+      out.push(merged);
+    });
+    (cloudArr || []).forEach(function (r) {
+      if (!r || !r.id || seen[r.id]) return;
+      seen[r.id] = 1;
+      out.push(Object.assign({}, r, { cert: r.cert ? 1 : 0, res: r.res ? 1 : 0 }));
+    });
+    out.sort(function (a, b) { return num(b.ts) - num(a.ts); });
+    return { list: out, missingOnServer: missingOnServer };
+  }
+
+  function listSig(list) { return list.map(function (r) { return r.id + "." + num(r.ts) + (r.cert ? "c" : "") + (r.res ? "r" : ""); }).join(","); }
+
+  async function cloudSync(opts) {
+    if (cloudBusy) { cloudDirty = true; return false; }
+    cloudBusy = true;
+    const silent = !!(opts && opts.silent);
+    if (!silent && !cloudOnline) setCloudStatus("syncing", "⏳ 공용 서버 연결 중…");
+    try {
+      const raw = await redisCall(["MGET", cloudKey("jobs"), cloudKey("applies"), cloudKey("pool")]);
+      let cloudJobs = parseList(raw && raw[0]);
+      const cloudApplies = parseList(raw && raw[1]) || [];
+      const cloudPool = parseList(raw && raw[2]) || [];
+
+      const cmds = [];
+      if (!cloudJobs) {
+        const seedLocal = (state.jobs && state.jobs.length) ? state.jobs : defaultJobs;
+        cloudJobs = seedLocal.slice(0, CLOUD.max.jobs).map(function (j) { return lightJob(j); });
+        cmds.push(["SET", cloudKey("jobs"), JSON.stringify(cloudJobs)]);
+      }
+
+      const mj = mergeById("jobs", state.jobs, cloudJobs);
+      const ma = mergeById("applies", state.applies, cloudApplies);
+      const mp = mergeById("pool", state.pool, cloudPool);
+
+      if (mj.missingOnServer) cmds.push(["SET", cloudKey("jobs"), JSON.stringify(mj.list.slice(0, CLOUD.max.jobs).map(lightJob))]);
+      if (ma.missingOnServer) cmds.push(["SET", cloudKey("applies"), JSON.stringify(ma.list.slice(0, CLOUD.max.applies).map(function (r) { return lightApplicant("applies", r); }))]);
+      if (mp.missingOnServer) cmds.push(["SET", cloudKey("pool"), JSON.stringify(mp.list.slice(0, CLOUD.max.pool).map(function (r) { return lightApplicant("pool", r); }))]);
+
+      const imgCmds = [];
+      [ma.list, mp.list].forEach(function (list) {
+        list.forEach(function (r) {
+          if (r.certImg && !imgCache["pushed:" + r.id + ":cert"] && String(r.certImg).length < 400000) {
+            imgCmds.push(["SET", imgKey(r.id, "cert"), r.certImg]);
+            imgCache["pushed:" + r.id + ":cert"] = 1;
+          }
+          if (r.resImg && !imgCache["pushed:" + r.id + ":res"] && String(r.resImg).length < 400000) {
+            imgCmds.push(["SET", imgKey(r.id, "res"), r.resImg]);
+            imgCache["pushed:" + r.id + ":res"] = 1;
+          }
+        });
+      });
+
+      if (cmds.length) await redisCall(cmds);
+      if (imgCmds.length) await redisCall(imgCmds);
+
+      state.jobs = mj.list.slice(0, CLOUD.max.jobs);
+      state.applies = ma.list.slice(0, CLOUD.max.applies);
+      state.pool = mp.list.slice(0, CLOUD.max.pool);
+      saveState(state);
+
+      const sig = listSig(state.jobs) + "|" + listSig(state.applies) + "|" + listSig(state.pool);
+      const changed = sig !== cloudSig;
+      cloudSig = sig;
+      cloudOnline = true;
+      setCloudStatus("online", "🟢 실시간 공용 서버 연결됨 · 모든 기기와 공유 중");
+      if (!silent || changed) {
+        renderJobs();
+        renderApplies();
+        renderPool();
+      }
+      return true;
+    } catch (e) {
+      cloudOnline = false;
+      setCloudStatus("offline", "⚪ 오프라인(임시저장) · 이 기기에만 저장됨");
+      return false;
+    } finally {
+      cloudBusy = false;
+      if (cloudDirty) {
+        cloudDirty = false;
+        setTimeout(function () { cloudSync({ silent: true }); }, 900);
+      }
+    }
+  }
+
+  function startCloudSync() {
+    if (cloudStarted) return;
+    cloudStarted = true;
+    cloudSync();
+    setInterval(function () {
+      if (document.visibilityState === "visible") cloudSync({ silent: true });
+    }, CLOUD.pollMs);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") cloudSync({ silent: true });
+    });
+    window.addEventListener("online", function () { cloudSync({ silent: true }); });
+    window.addEventListener("focus", function () { cloudSync({ silent: true }); });
+  }
+
+  function thumbMarkup(rec, kind) {
+    const label = kind === "cert" ? "이수증" : "이력서";
+    const local = kind === "cert" ? rec.certImg : rec.resImg;
+    const src = local || imgCache[rec.id + ":" + kind] || "";
+    if (src) return `<img src="${src}" class="cert-thumb" alt="${label}" />`;
+    if (kind === "cert" ? rec.cert : rec.res) {
+      return `<button type="button" class="badge-cert cloud-img-btn" data-cloud-img="${rec.id}:${kind}">📷 ${label} 사진 보기</button>`;
+    }
+    return "";
+  }
+
+  async function loadCloudImage(id, kind, btn) {
+    const cacheKey = id + ":" + kind;
+    if (imgCache[cacheKey]) return imgCache[cacheKey];
+    const label = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "불러오는 중…"; }
+    try {
+      const val = await redisCall(["GET", imgKey(id, kind)]);
+      if (val) { imgCache[cacheKey] = val; return val; }
+    } catch (e) {}
+    if (btn) { btn.disabled = false; btn.textContent = label || "사진 없음"; }
+    return "";
+  }
+
+  document.addEventListener("click", async function (e) {
+    const btn = (e.target && e.target.closest) ? e.target.closest("[data-cloud-img]") : null;
+    if (!btn) return;
+    const parts = String(btn.dataset.cloudImg || "").split(":");
+    if (parts.length !== 2) return;
+    const url = await loadCloudImage(parts[0], parts[1], btn);
+    if (!url) return;
+    renderApplies();
+    renderPool();
+    const zoom = document.getElementById("zoom-img");
+    if (zoom) {
+      zoom.src = url;
+      document.getElementById("zoom-modal").classList.add("open");
+    }
+  });
+
   let state = loadState();
   let selectedRegions = [];
   let alCertData = "";
@@ -1476,15 +1772,15 @@
         </div>
         <div style="margin:4px 0;">
           ${a.isActiveGuard ? '<span class="badge-active">✔ 현직 경비원</span>' : ''}
-          ${a.certImg ? '<span class="badge-cert">✔ 이수증 첨부 · 우선 매칭</span>' : ''}
-          ${a.resImg ? '<span class="badge-cert">✔ 이력서 첨부</span>' : ''}
+          ${(a.certImg || a.cert) ? '<span class="badge-cert">✔ 이수증 첨부 · 우선 매칭</span>' : ''}
+          ${(a.resImg || a.res) ? '<span class="badge-cert">✔ 이력서 첨부</span>' : ''}
         </div>
         <div style="font-size:13px;color:var(--text);">현장: ${a.site} · 거주: ${a.area}</div>
         ${a.exp ? `<div style="font-size:13px;color:var(--navy-2);font-weight:700;margin-top:2px;">📄 경비 경력: ${a.exp}</div>` : ""}
         <div style="margin-top:4px;"><span class="badge-valid">🟢 3년 내 유효 · ${a.edu} · 결격없음 확인</span> <span style="font-size:12px;color:var(--muted);">${a.time}</span></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          ${a.certImg ? `<img src="${a.certImg}" class="cert-thumb" alt="이수증" />` : ''}
-          ${a.resImg ? `<img src="${a.resImg}" class="cert-thumb" alt="이력서" />` : ''}
+          ${thumbMarkup(a, "cert")}
+          ${thumbMarkup(a, "res")}
         </div>
       </div>
     `).join("");
@@ -1705,6 +2001,7 @@
 
     const newJob = {
       id: "j" + Date.now(),
+      ts: Date.now(),
       urgent: true,
       orgType,
       company: coName,
@@ -1720,6 +2017,7 @@
     state.jobs.unshift(newJob);
     saveState(state);
     renderJobs();
+    cloudSync();
     e.target.reset();
     document.getElementById("p-pay").value = "170000";
     initScheduleFilters();
@@ -1782,6 +2080,8 @@
     const jobId = document.getElementById("a-job-id").value;
     const job = state.jobs.find(j => j.id === jobId);
     state.applies.unshift({
+      id: "a" + Date.now() + Math.floor(Math.random() * 1000),
+      ts: Date.now(),
       name: document.getElementById("a-name").value.trim(),
       birth: document.getElementById("a-birth").value,
       phone: document.getElementById("a-phone").value.trim(),
@@ -1796,6 +2096,7 @@
     });
     saveState(state);
     renderApplies();
+    cloudSync();
     document.getElementById("apply-modal").classList.remove("open");
     e.target.reset();
     resetACert();
@@ -1821,15 +2122,15 @@
           </div>
           <div style="margin:4px 0;">
             ${p.isActiveGuard ? '<span class="badge-active">✔ 현직 경비원</span>' : ''}
-            ${p.certImg ? '<span class="badge-cert">✔ 이수증 첨부 · 1순위</span>' : ''}
-            ${p.resImg ? '<span class="badge-cert">✔ 이력서 첨부</span>' : ''}
+            ${(p.certImg || p.cert) ? '<span class="badge-cert">✔ 이수증 첨부 · 1순위</span>' : ''}
+            ${(p.resImg || p.res) ? '<span class="badge-cert">✔ 이력서 첨부</span>' : ''}
           </div>
           <div style="font-size:13px;color:var(--text);">거주: ${p.area || "-"} · 희망: ${p.regions.join(", ")} · ${p.shift}</div>
           ${p.exp ? `<div style="font-size:13px;color:var(--navy-2);font-weight:700;margin-top:2px;">📄 경비 경력: ${p.exp}</div>` : ""}
           <div style="margin-top:4px;"><span class="badge-valid">🟢 3년 내 유효 · ${p.edu} · 결격없음 확인</span> <span style="font-size:12px;color:var(--muted);">수신동의 (${p.time})</span></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            ${p.certImg ? `<img src="${p.certImg}" class="cert-thumb" alt="이수증" />` : ''}
-            ${p.resImg ? `<img src="${p.resImg}" class="cert-thumb" alt="이력서" />` : ''}
+            ${thumbMarkup(p, "cert")}
+            ${thumbMarkup(p, "res")}
           </div>
         </div>
       `).join("");
@@ -1868,6 +2169,8 @@
     const isActiveGuard = document.getElementById("al-work-status").value === "재직중";
     state.pool = state.pool || [];
     state.pool.unshift({
+      id: "p" + Date.now() + Math.floor(Math.random() * 1000),
+      ts: Date.now(),
       name: document.getElementById("al-name").value.trim(),
       birth: document.getElementById("al-birth").value,
       area: document.getElementById("al-city").value + " " + document.getElementById("al-gu").value,
@@ -1883,6 +2186,7 @@
     });
     saveState(state);
     renderPool();
+    cloudSync();
     e.target.reset();
     resetAlCert();
     resetAlRes();
@@ -1892,7 +2196,7 @@
   });
 
   document.getElementById("reset-btn").addEventListener("click", () => {
-    state = { jobs: defaultJobs, applies: [], pool: [] };
+    state = { jobs: defaultJobs, applies: [], pool: [], companies: state.companies || [] };
     saveState(state);
     renderJobs();
     renderApplies();
@@ -1903,6 +2207,7 @@
   renderJobs();
   renderApplies();
   renderPool();
+  startCloudSync();
 
   const rollingAds = [
     { tag: "1/3 · 안경원", text: "<strong style='color:#1d4ed8;'>[중간 롤링 · 6초]</strong> 👓 OO안경원 · 경비원 누진다초점·돋보기 20% 특별할인" },
