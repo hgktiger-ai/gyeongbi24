@@ -1292,7 +1292,8 @@
       return true;
     } catch (e) {
       cloudOnline = false;
-      setCloudStatus("offline", "⚪ 오프라인(임시저장) · 이 기기에만 저장됨");
+      const msg = (e && e.message) ? e.message : String(e);
+      setCloudStatus("offline", "⚪ 오프라인(임시저장) · 이 기기에만 저장됨 [" + msg.slice(0, 60) + "]");
       return false;
     } finally {
       cloudBusy = false;
