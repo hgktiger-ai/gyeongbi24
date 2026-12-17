@@ -1281,13 +1281,13 @@
 
       const sig = listSig(state.jobs) + "|" + listSig(state.applies) + "|" + listSig(state.pool);
       const changed = sig !== cloudSig;
-      cloudSig = sig;
       cloudOnline = true;
       setCloudStatus("online", "🟢 실시간 공용 서버 연결됨 · 모든 기기와 공유 중");
       if (!silent || changed) {
         renderJobs();
         renderApplies();
         renderPool();
+        cloudSig = sig;
       }
       return true;
     } catch (e) {
@@ -2201,9 +2201,11 @@
   document.getElementById("reset-btn").addEventListener("click", () => {
     state = { jobs: defaultJobs, applies: [], pool: [], companies: state.companies || [] };
     saveState(state);
+    cloudSig = "";
     renderJobs();
     renderApplies();
     renderPool();
+    cloudSync();
     showToast("샘플 데이터로 초기화했습니다.");
   });
 
