@@ -1882,7 +1882,7 @@
     askPin({
       title: "🔒 공고 관리 비밀번호",
       sub: job.site + " · 지원자 개인정보 열람",
-      hint: job.sample ? "샘플 공고의 관리 PIN은 0000 입니다." : "공고 등록 때 정한 4자리를 넣어 주세요. (운영자 PIN도 됩니다)",
+      hint: job.sample ? "샘플 공고의 관리 PIN은 0000 입니다." : (job.pinHash ? "공고 등록 때 정한 4자리를 넣어 주세요. (운영자 PIN도 됩니다)" : "이 공고는 관리 비밀번호가 없는 구버전 공고입니다. 운영자 PIN을 넣어 주세요."),
       verify: async function (pin) {
         const ok = await verifyJobPin(job, pin);
         return { ok: ok, message: "비밀번호가 맞지 않습니다. (공고 등록 때 정한 4자리)" };
@@ -2521,7 +2521,7 @@
           ? (bound.length
             ? bound.map(a => applicantRow(a, { pii: true })).join("")
             : '<p style="margin:8px 0 0;font-size:13px;color:var(--muted);">아직 지원자가 없습니다.</p>')
-          : `<div class="lock-note" style="margin-top:8px;">🔒 지원자 ${bound.length}명의 이름·연락처·생년·이수증 사진은 <strong>비밀번호 확인 후</strong> 표시됩니다.<br/>${job.sample ? "샘플 공고 관리 PIN: <strong>0000</strong>" : "공고 등록 때 정한 4자리를 넣어 주세요."}</div>`}
+          : `<div class="lock-note" style="margin-top:8px;">🔒 지원자 ${bound.length}명의 이름·연락처·생년·이수증 사진은 <strong>비밀번호 확인 후</strong> 표시됩니다.<br/>${job.sample ? "샘플 공고 관리 PIN: <strong>0000</strong>" : (job.pinHash ? "공고 등록 때 정한 4자리를 넣어 주세요." : "구버전 공고(관리 비밀번호 없음) · 운영자 PIN이 필요합니다.")}</div>`}
       </div>`;
     }).join("");
   }
