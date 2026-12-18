@@ -202,16 +202,6 @@
     .done-card .done-icon { font-size: 46px; line-height: 1; }
     .done-card h2 { margin: 10px 0 6px; font-size: 19px; color: var(--green); }
     .done-card p { margin: 0 0 16px; font-size: 14px; color: var(--text); line-height: 1.55; word-break: keep-all; }
-    .alert-banner {
-      background: linear-gradient(135deg, #0f2342, #1c3a68);
-      color: #fff;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-      border: 1.5px solid var(--gold);
-    }
-    .alert-banner h3 { margin: 0 0 4px; font-size: 15.5px; color: #ffd983; }
-    .alert-banner p { margin: 0 0 10px; font-size: 13px; color: #dbe7f7; }
     .check-chips {
       display: flex;
       flex-wrap: wrap;
@@ -438,10 +428,6 @@
     }
     .btn-primary {
       background: var(--navy);
-      color: #fff;
-    }
-    .btn-gold {
-      background: var(--gold);
       color: #fff;
     }
     .btn-outline {
@@ -879,11 +865,6 @@
 
   <!-- TAB 1: JOBS -->
   <section id="tab-jobs" class="panel active">
-    <div class="alert-banner">
-      <h3>🔔 우리 동네 급구 대근 먼저 받기</h3>
-      <p>번호만 남기시면 내 동네 대근 자리 나올 때 카톡·문자로 바로 링크를 보내드려요.</p>
-      <button type="button" class="btn btn-gold" id="go-alert-btn" style="margin-top:0;padding:10px;font-size:14.5px;">10초 대근 신청하기 →</button>
-    </div>
     <div id="rolling-ad-slot" class="sponsor-slot" style="margin:0 0 12px;background:#f0f6ff;border:1.5px solid #bfdbfe;cursor:pointer;">
       <div id="rolling-ad-text">
         <strong style="color:#1d4ed8;">[중간 롤링 · 6초]</strong> 👓 OO안경원 · 경비원 누진다초점·돋보기 20% 특별할인
@@ -3064,10 +3045,6 @@
     updateAValid();
     showToast("지원 완료! 담당자(" + job.phone + ")에게 바로 연락하세요.");
     cloudSync({ silent: true });
-  });
-
-  document.getElementById("go-alert-btn").addEventListener("click", () => {
-    showTab("alert");
   });
 
   document.querySelectorAll("#al-regions .check-chip").forEach(ch => {
