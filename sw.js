@@ -1,5 +1,5 @@
 /* 경비대근24 서비스워커 — 설치 요건 충족 + 네트워크 우선(오프라인일 때만 캐시) */
-var CACHE_NAME = "gyeongbi24-v7";
+var CACHE_NAME = "gyeongbi24-v8";
 var PRECACHE = [
   "./",
   "./index.html",

@@ -644,6 +644,73 @@
       font-family: inherit;
       margin-bottom: 8px;
     }
+    /* 원터치 크롬 열기(안드로이드 인앱 브라우저용) */
+    .install-intent-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      border: 0;
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 14px 12px;
+      border-radius: 12px;
+      margin: 2px 0 8px;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.35);
+      cursor: pointer;
+      animation: installPulse 1.4s ease-in-out infinite;
+    }
+    .install-intent-btn:active { transform: translateY(1px); }
+    .install-intent-hint {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.45;
+      text-align: center;
+      word-break: keep-all;
+    }
+    .install-fallback {
+      margin: 0 0 10px;
+      padding: 9px 11px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+    .install-fallback summary {
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #475569;
+    }
+    .install-fallback .install-steps { margin: 8px 0 2px; gap: 6px; }
+    .install-fallback .install-steps li { font-size: 12.5px; padding: 7px 9px; gap: 8px; }
+    .install-fallback .install-steps .step-num { width: 20px; height: 20px; font-size: 11.5px; }
+    .install-fallback .install-url { margin: 8px 0 0; padding: 8px 10px; font-size: 11.5px; }
+    @keyframes installPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55), 0 3px 10px rgba(29, 78, 216, 0.35); }
+      50% { transform: scale(1.04); box-shadow: 0 0 0 9px rgba(37, 99, 235, 0), 0 3px 10px rgba(29, 78, 216, 0.35); }
+    }
+    .install-banner.install-ready {
+      flex-wrap: wrap;
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35), 0 4px 14px rgba(29, 78, 216, 0.18);
+    }
+    .install-banner.install-ready .install-banner-btn {
+      flex: 1 0 100%;
+      padding: 13px 14px;
+      font-size: 15.5px;
+    }
+    .install-banner-btn.install-ready {
+      animation: installPulse 1.25s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .install-intent-btn, .install-banner-btn.install-ready { animation: none; }
+    }
     .cloud-status {
       display: inline-flex;
       align-items: center;
@@ -3196,6 +3263,9 @@
   const installCloseBtn = document.getElementById("close-install-guide");
   const installCopyBtn = document.getElementById("install-copy-link");
   let deferredPrompt = null;
+  const wantsInstall = (() => {
+    try { return new URLSearchParams(location.search).get("install") === "1"; } catch (e) { return /[?&]install=1(&|$)/.test(location.search || ""); }
+  })();
 
   function isStandaloneMode() {
     try {
@@ -3215,11 +3285,44 @@
     installBanner.hidden = !canShowInstallBanner();
   }
 
+  function isAndroidInAppBrowser() {
+    const ua = navigator.userAgent || "";
+    if (!/Android/i.test(ua)) return false;
+    if (/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps|everytime|Pickle/i.test(ua)) return true;
+    if (/;\s*wv\)/i.test(ua) || /\bwv\b/i.test(ua)) return true; // Android WebView (카톡·네이버·피클 등 인앱)
+    return false;
+  }
+  function isSecurePage() {
+    return location.protocol === "https:";
+  }
+  function canUseChromeIntent() {
+    return isSecurePage() && isAndroidInAppBrowser();
+  }
+  /* 크롬으로 바로 열 주소 (?install=1 → 크롬에서 설치 버튼이 반짝이며 한 번에 설치) */
+  function buildChromeInstallUrl() {
+    let path = location.pathname || "/";
+    path = path.replace(/index\.html$/i, "");
+    if (path.charAt(path.length - 1) !== "/") path += "/";
+    return location.protocol + "//" + location.host + path + "?install=1";
+  }
+  /* 안드로이드 크롬을 바로 여는 Intent 주소 (크롬이 없으면 browser_fallback_url로 넘어감) */
+  function buildChromeIntentUrl() {
+    const target = buildChromeInstallUrl();
+    const withoutScheme = target.replace(/^https?:\/\//i, "");
+    const fallback = encodeURIComponent(target.replace(/^http:/i, "https:"));
+    return "intent://" + withoutScheme + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + fallback + ";end";
+  }
+  function currentShareUrl() {
+    if (canUseChromeIntent()) return buildChromeInstallUrl();
+    return location.href;
+  }
+
   function detectInstallEnv() {
     const ua = navigator.userAgent || "";
     const isIOS = /iPhone|iPad|iPod/i.test(ua);
     if (/KAKAOTALK/i.test(ua)) return "kakao";
-    if (/Instagram|FBAN|FBAV|NAVER\(inapp|Line\//i.test(ua)) return "inapp";
+    if (/Instagram|FBAN|FBAV|FB_IAB|NAVER\(inapp|Line\/|DaumApps|everytime|Pickle/i.test(ua)) return "inapp";
+    if (/Android/i.test(ua) && (/;\s*wv\)/i.test(ua) || /\bwv\b/i.test(ua))) return "inapp";
     if (isIOS) return /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua) ? "ios" : "ios-other";
     if (/SamsungBrowser/i.test(ua)) return "samsung";
     if (/Android/i.test(ua)) return "android";
@@ -3236,6 +3339,26 @@
   function buildInstallGuide() {
     const env = detectInstallEnv();
     if (env === "kakao" || env === "inapp") {
+      if (canUseChromeIntent()) {
+        return "<div class='install-warn'>지금은 카카오톡·앱 안에서 열려 있어서 <strong>바로 설치가 안 돼요.</strong><br/>아래 버튼을 누르면 <strong>크롬으로 바로 열려서</strong> 한 번에 설치할 수 있어요.</div>" +
+          "<a class='install-intent-btn' id='install-open-chrome' href='" + buildChromeIntentUrl() + "'>🚀 크롬으로 바로 열기 (원터치 설치)</a>" +
+          "<p class='install-intent-hint'>크롬이 열리면 <strong>[📲 지금 바로 설치하기]</strong> 버튼이 반짝여요.<br/>그 버튼을 한 번 누르면 설치 창이 뜹니다.</p>" +
+          "<details class='install-fallback'><summary>💡 크롬이 바로 안 열리면? (수동 방법)</summary>" +
+          stepList([
+            "화면 오른쪽 위 <strong>⋮</strong>를 누릅니다.",
+            "<strong>다른 브라우저로 열기</strong> → <strong>Chrome(크롬)</strong>을 고릅니다. (또는 아래 [링크 복사하기] → 크롬 주소창에 붙여넣기)",
+            "크롬에서 반짝이는 <strong>[📲 지금 바로 설치하기]</strong> → <strong>[설치]</strong>를 누릅니다."
+          ]) +
+          "</details>";
+      }
+      if (/iPhone|iPad|iPod/i.test(navigator.userAgent || "")) {
+        return "<div class='install-warn'>아이폰은 <strong>Safari</strong>에서 열어야 홈 화면에 추가할 수 있어요.</div>" +
+          stepList([
+            "아래 <strong>[링크 복사하기]</strong>를 누릅니다.",
+            "<strong>Safari</strong>를 열어 주소창에 붙여넣고 들어갑니다.",
+            "아래 가운데 <strong>공유 버튼</strong> → <strong>[홈 화면에 추가]</strong> → <strong>[추가]</strong>를 누릅니다."
+          ]);
+      }
       return "<div class='install-warn'>지금은 카카오톡·앱 안에서 열려 있어서 <strong>바로 설치가 안 돼요.</strong><br/>크롬(또는 삼성인터넷)으로 한 번만 열면 됩니다.</div>" +
         stepList([
           "화면 오른쪽 위 <strong>⋮</strong> (또는 아래 <strong>⋮</strong>·공유 버튼)를 누릅니다.",
@@ -3294,7 +3417,7 @@
     const urlHint = document.createElement("span");
     urlHint.textContent = "아래 주소를 길게 눌러 복사할 수 있어요";
     const urlText = document.createElement("b");
-    urlText.textContent = location.href;
+    urlText.textContent = currentShareUrl();
     urlBox.appendChild(urlHint);
     urlBox.appendChild(urlText);
     installGuideBody.appendChild(urlBox);
@@ -3305,7 +3428,7 @@
     if (installGuideModal) installGuideModal.classList.remove("open");
   }
   function copyPageLink() {
-    const url = location.href;
+    const url = currentShareUrl();
     function done() {
       if (installCopyBtn) installCopyBtn.textContent = "✅ 링크 복사 완료! (크롬·Safari 주소창에 붙여넣기)";
       showToast("링크를 복사했습니다.");
@@ -3337,9 +3460,62 @@
     } catch (e) { return false; }
   }
 
+  function setInstallReady(on) {
+    if (!installBtn) return;
+    installBtn.textContent = on ? "📲 지금 바로 설치하기" : "앱 설치하기";
+    installBtn.classList.toggle("install-ready", !!on);
+    if (installBanner) {
+      installBanner.classList.toggle("install-ready", !!on);
+      if (on) installBanner.hidden = !canShowInstallBanner();
+    }
+    if (on) {
+      closeInstallGuide();
+      try { if (installBanner && !installBanner.hidden) installBanner.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+      showToast("설치 준비 완료! 반짝이는 버튼을 한 번 눌러 주세요.");
+    }
+  }
+
+  function clearInstallParam() {
+    if (!wantsInstall) return;
+    try {
+      const u = new URL(location.href);
+      u.searchParams.delete("install");
+      history.replaceState(null, "", u.pathname + (u.search ? u.search : "") + u.hash);
+    } catch (e) {}
+  }
+
+  /* 안드로이드 인앱 브라우저에서 크롬 앱을 바로 여는 intent:// 시도.
+     크롬으로 넘어가면 끝이고, 1.5초 안에 안 넘어가면 수동 안내 모달을 연다. */
+  function openChromeViaIntent() {
+    if (!canUseChromeIntent()) return false;
+    const intentUrl = buildChromeIntentUrl();
+    let left = false;
+    const markLeft = () => { left = true; };
+    const onVis = () => { if (document.visibilityState === "hidden") left = true; };
+    document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("blur", markLeft);
+    window.addEventListener("pagehide", markLeft);
+    try {
+      const a = document.createElement("a");
+      a.href = intentUrl;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } catch (e) {}
+    window.setTimeout(() => {
+      document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("blur", markLeft);
+      window.removeEventListener("pagehide", markLeft);
+      if (!left && document.visibilityState !== "hidden") openInstallGuide();
+    }, 1500);
+    return true;
+  }
+
   if (installBtn) {
     installBtn.addEventListener("click", () => {
       if (deferredPrompt) {
+        // 크롬이 설치 창을 띄울 수 있는 상태 → 모달 없이 바로 네이티브 설치 창 호출
         const p = deferredPrompt;
         deferredPrompt = null;
         try {
@@ -3348,14 +3524,16 @@
             p.userChoice.then((choice) => {
               if (choice && choice.outcome === "accepted") {
                 if (installBanner) installBanner.hidden = true;
+                clearInstallParam();
                 showToast("바탕화면에 설치를 시작합니다.");
               } else {
+                setInstallReady(false);
                 showToast("나중에 [앱 설치하기]로 다시 설치할 수 있어요.");
               }
             }).catch(() => {});
           }
         } catch (e) { openInstallGuide(); }
-      } else {
+      } else if (!openChromeViaIntent()) {
         openInstallGuide();
       }
     });
@@ -3370,10 +3548,14 @@
     e.preventDefault();
     deferredPrompt = e;
     refreshInstallBanner();
+    // 크롬으로 ?install=1 주소에서 열렸으면 설치 버튼을 반짝이게 강조해 한 번에 설치하도록 안내
+    if (wantsInstall) setInstallReady(true);
   });
   window.addEventListener("appinstalled", () => {
     deferredPrompt = null;
     if (installBanner) installBanner.hidden = true;
+    setInstallReady(false);
+    clearInstallParam();
     showToast("바탕화면에 경비대근24 앱이 설치되었습니다.");
   });
   refreshInstallBanner();
