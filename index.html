@@ -866,7 +866,7 @@
     </button>
     <button type="button" class="role-btn" data-role="employer" aria-pressed="false">
       <span class="role-label">🏢 경비업체</span>
-      <span class="role-hint">구인공고 · 인재풀</span>
+      <span class="role-hint">구인공고 · 대근자</span>
     </button>
   </div>
 
@@ -874,7 +874,7 @@
   <div id="role-guard" class="role-view active">
   <div class="sub-tabs" role="group" aria-label="경비원 메뉴">
     <button type="button" class="sub-btn active" data-tab="jobs" aria-pressed="true">🚨 일자리 보기</button>
-    <button type="button" class="sub-btn" data-tab="alert" aria-pressed="false">🔔 급구 알림 신청</button>
+    <button type="button" class="sub-btn" data-tab="alert" aria-pressed="false">🔔 대근 신청</button>
   </div>
 
   <!-- TAB 1: JOBS -->
@@ -882,7 +882,7 @@
     <div class="alert-banner">
       <h3>🔔 우리 동네 급구 대근 먼저 받기</h3>
       <p>번호만 남기시면 내 동네 대근 자리 나올 때 카톡·문자로 바로 링크를 보내드려요.</p>
-      <button type="button" class="btn btn-gold" id="go-alert-btn" style="margin-top:0;padding:10px;font-size:14.5px;">10초 급구 알림 신청하기 →</button>
+      <button type="button" class="btn btn-gold" id="go-alert-btn" style="margin-top:0;padding:10px;font-size:14.5px;">10초 대근 신청하기 →</button>
     </div>
     <div id="rolling-ad-slot" class="sponsor-slot" style="margin:0 0 12px;background:#f0f6ff;border:1.5px solid #bfdbfe;cursor:pointer;">
       <div id="rolling-ad-text">
@@ -915,7 +915,7 @@
   <section id="tab-alert" class="panel">
     <button type="button" class="back-btn" id="alert-back-btn">← 일자리 목록으로 돌아가기</button>
     <div class="form-card" id="alert-form-card">
-      <h2 style="margin:0 0 6px;font-size:18px;color:var(--navy);">🔔 급구 대근 문자·카톡 알림 신청</h2>
+      <h2 style="margin:0 0 6px;font-size:18px;color:var(--navy);">🔔 대근 신청 (문자·카톡 알림)</h2>
       <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">앱 설치·회원가입 없이 10초만 남기시면, 희망 지역에 대근 자리가 뜰 때 가장 먼저 연락드립니다.</p>
       <form id="alert-form">
         <div class="field">
@@ -1031,12 +1031,12 @@
             <button type="button" class="link-btn" data-consent-doc="pool">자세히 보기</button>
           </span>
         </label>
-        <button type="submit" class="btn btn-primary">급구 알림 신청 완료하기</button>
+        <button type="submit" class="btn btn-primary">대근 신청 완료하기</button>
       </form>
     </div>
     <div class="form-card done-card" id="alert-done" style="display:none;">
       <div class="done-icon">✅</div>
-      <h2>급구 알림 신청이 완료되었습니다!</h2>
+      <h2>대근 신청이 완료되었습니다!</h2>
       <p>선택하신 지역에 대근 자리가 나오면<br/>문자·카톡으로 가장 먼저 알려드릴게요.</p>
       <button type="button" class="btn btn-primary" id="alert-done-btn" style="margin-top:0;">일자리 목록으로 돌아가기</button>
     </div>
@@ -1047,7 +1047,7 @@
   <div id="role-employer" class="role-view">
   <div class="sub-tabs" role="group" aria-label="경비업체 메뉴">
     <button type="button" class="sub-btn" data-tab="post" aria-pressed="false">🏢 구인공고 올리기</button>
-    <button type="button" class="sub-btn" data-tab="manage" aria-pressed="false">📋 인재풀·관리</button>
+    <button type="button" class="sub-btn" data-tab="manage" aria-pressed="false">📋 대근자 보기</button>
   </div>
 
   <!-- TAB 3: POST JOB -->
@@ -1181,7 +1181,7 @@
     <div class="form-card" style="margin-bottom:12px;">
       <h2 style="margin:0 0 6px;font-size:17px;color:var(--navy);">📤 구직자 공유용 홍보 문구</h2>
       <p style="margin:0 0 8px;font-size:13.5px;color:var(--muted);">오픈채팅방·카페·면접 대기자에게 아래 문구와 링크를 길게 눌러 복사해 보내면 구직자가 스스로 번호를 남깁니다.</p>
-      <div id="share-text-box" style="background:#f3f6fb;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:13px;word-break:break-all;user-select:text;">[경비대근24] 앱 설치 없이 10초 급구 대근 알림 신청 & 우리 동네 경비 단기 일자리 보기</div>
+      <div id="share-text-box" style="background:#f3f6fb;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:13px;word-break:break-all;user-select:text;">[경비대근24] 앱 설치 없이 10초 대근 신청 & 우리 동네 경비 단기 일자리 보기</div>
     </div>
     <div class="form-card" style="margin-bottom:12px;">
       <div class="manage-head">
@@ -1195,11 +1195,11 @@
     <div class="form-card" style="margin-bottom:12px;">
       <div class="manage-head">
         <div style="flex:1 1 200px;min-width:0;">
-          <h2 style="margin:0;font-size:17px;color:var(--navy);">🔔 알림 신청 인재풀 (<span id="pool-count">0</span>명)</h2>
+          <h2 style="margin:0;font-size:17px;color:var(--navy);">🔔 대근 신청한 대근자 (<span id="pool-count">0</span>명)</h2>
           <p class="manage-sub">인증 전에는 <strong>비식별 요약</strong>(지역 · 출생연도 · 경력)만 표시됩니다. 실명·연락처·이수증 사진은 운영자 인증 후에만 열람됩니다.</p>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <a id="csv-download" download="경비대근24_인재풀.csv" href="#" style="display:none;border:1px solid var(--navy);background:#fff;color:var(--navy);padding:5px 9px;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">엑셀(CSV) 저장</a>
+          <a id="csv-download" download="경비대근24_대근자.csv" href="#" style="display:none;border:1px solid var(--navy);background:#fff;color:var(--navy);padding:5px 9px;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">엑셀(CSV) 저장</a>
           <button type="button" id="pool-unlock-btn" class="mini-btn primary">🔒 운영자 인증</button>
         </div>
       </div>
@@ -1718,7 +1718,7 @@
   function unlockMaster(after) {
     askPin({
       title: "🔒 운영자 인증",
-      sub: "인재풀 실명·연락처 및 미분류 지원 건 열람",
+      sub: "대근자 실명·연락처 및 미분류 지원 건 열람",
       hint: "운영자(마스터) PIN 6자리",
       verify: async function (pin) {
         try {
@@ -1808,7 +1808,7 @@
       "<li>인재풀 실명·연락처는 <strong>운영자만</strong> 열람하며, 일반 화면에는 비식별 요약만 표시됩니다.</li>" +
       "<li>보관 위치: 해외 클라우드 저장소(일본 도쿄 리전) — 개인정보 국외 이전(법 제28조의8) 고지</li>" +
       "<li>주민등록번호는 수집하지 않습니다.</li></ul>" +
-      "<h3>5. 동의 거부권</h3><p>동의를 거부할 수 있으며, 거부 시 급구 알림 신청이 제한됩니다. 언제든지 삭제를 요청할 수 있습니다.</p>";
+      "<h3>5. 동의 거부권</h3><p>동의를 거부할 수 있으며, 거부 시 대근 신청이 제한됩니다. 언제든지 삭제를 요청할 수 있습니다.</p>";
   }
   function docPost() {
     return "<p class='muted'>근거: 직업안정법 제23조·제25조, 시행령 제28조, 개인정보 보호법 제15조·제17조, 최저임금법 제10조</p>" +
@@ -2394,7 +2394,7 @@
     if (!masterUnlocked) {
       const items = Array.isArray(agg.items) ? agg.items : [];
       if (!items.length) {
-        box.innerHTML = '<p style="margin:0;font-size:13.5px;color:var(--muted);">아직 알림 신청한 인원이 없습니다. "🔔 급구 알림 신청" 탭에서 테스트해 보세요.</p>';
+        box.innerHTML = '<p style="margin:0;font-size:13.5px;color:var(--muted);">아직 알림 신청한 인원이 없습니다. "🔔 대근 신청" 탭에서 테스트해 보세요.</p>';
         if (csvLink) csvLink.href = "#";
         return;
       }
@@ -2548,7 +2548,7 @@
     if (act === "del-pool") {
       const rec = (state.poolAdmin || []).find(p => p.id === id);
       askConfirm({
-        title: "인재풀 신청을 파기할까요?",
+        title: "대근 신청을 파기할까요?",
         body: (rec ? rec.name + " 님" : "이 신청") + "의 연락처·이수증 사진을 서버에서 삭제합니다. 되돌릴 수 없습니다.",
         okText: "🗑 파기",
         danger: true,
@@ -2561,7 +2561,7 @@
             await reloadPoolAdmin();
             renderManage();
             await cloudSync({ silent: true });
-            showToast("인재풀 신청을 파기했습니다.");
+            showToast("대근 신청을 파기했습니다.");
           } catch (e) {
             if (e && e.status === 429) showToast(e.userMessage || "시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.");
             else if (e && e.status === 403) showToast("운영자 PIN이 맞지 않습니다.");
@@ -2627,7 +2627,7 @@
     document.getElementById("apply-modal").classList.remove("open");
   });
 
-  /* ── 화면 전환: 경비원(일자리 · 급구 알림) / 경비업체(공고 올리기 · 인재풀·관리) ── */
+  /* ── 화면 전환: 경비원(일자리 · 대근 신청) / 경비업체(공고 올리기 · 대근자 보기) ── */
   function showTab(tab) {
     if (!document.getElementById("tab-" + tab)) tab = "jobs";
     const role = (tab === "post" || tab === "manage") ? "employer" : "guard";
@@ -3126,7 +3126,7 @@
     if (alCard) alCard.style.display = "none";
     if (alDone) alDone.style.display = "block";
     try { window.scrollTo(0, 0); } catch (e) {}
-    showToast("알림 신청 완료! 대근 자리가 나오면 바로 연락드릴게요.");
+    showToast("대근 신청 완료! 대근 자리가 나오면 바로 연락드릴게요.");
   });
 
   document.getElementById("reset-btn").addEventListener("click", () => {
